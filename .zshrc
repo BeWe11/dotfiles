@@ -51,10 +51,10 @@ GPG_TTY=$(tty)
 export GPG_TTY
 
 # Setup Poetry and pyenv
-export PATH="$HOME/.local/bin:$PATH"
+#export PATH="$HOME/.local/bin:$PATH"
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+# eval "$(pyenv init -)"
 
 # Setup for rust
 export PATH="$HOME/.cargo/bin:$PATH"
@@ -71,3 +71,12 @@ if [ -f ~/.vimprofilename ]; then
         echo -e "\033]1337;SetProfile=light\033\\"
     fi
 fi
+# Added by dbt Fusion extension (ensure dbt binary dir on PATH)
+if [[ ":$PATH:" != *":/Users/ben/.local/bin:"* ]]; then
+  export PATH=/Users/ben/.local/bin:"$PATH"
+fi
+# Added by dbt Fusion extension
+alias dbtf=/Users/ben/.local/bin/dbt
+
+# Added by Holistics CLI installer
+export PATH="$HOME/.holistics/bin:$PATH"
