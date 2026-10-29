@@ -47,6 +47,7 @@ Plug 'vim-python/python-syntax'
 Plug 'Vimjas/vim-python-pep8-indent'
 Plug 'derekwyatt/vim-scala'
 Plug 'hashivim/vim-terraform'
+Plug 'hat0uma/csvview.nvim'
 " Snippets
 Plug 'sirver/ultisnips'
 Plug 'quangnguyen30192/cmp-nvim-ultisnips'

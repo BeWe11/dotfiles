@@ -59,10 +59,14 @@ local function complete_columns_after_dot(bufnr)
   })
 end
 
+local dbt_cte_preview = require("plugins/lsp/dbt_cte_preview")
+
 -- dbt Fusion language server, only started inside a dbt project
 vim.api.nvim_create_autocmd('FileType', {
   pattern = { 'sql', 'yaml' },
   callback = function(args)
+    -- Not for scratch buffers like the CTE preview query
+    if vim.bo[args.buf].buftype ~= '' then return end
     local root = vim.fs.root(args.buf, 'dbt_project.yml')
     if not root then return end
     vim.lsp.start({
@@ -71,9 +75,11 @@ vim.api.nvim_create_autocmd('FileType', {
       cmd = { vim.fn.expand('~/.local/bin/dbt'), 'lsp', '--project-dir', root, '--static-analysis', 'strict' },
       root_dir = root,
       capabilities = capabilities,
+      handlers = dbt_cte_preview.handlers,
     })
     if args.match == 'sql' then
       complete_columns_after_dot(args.buf)
+      dbt_cte_preview.attach(args.buf)
     end
   end,
 })
@@ -83,7 +89,7 @@ require("plugins/lsp/definition_in_tab_callbacks")
 vim.cmd[[
 nnoremap <silent> gd        <cmd> lua vim.lsp.buf.definition()<CR>
 nnoremap <silent> K         <cmd> lua vim.lsp.buf.hover()<CR>
-nnoremap <silent> <leader>r <cmd> lua vim.lsp.buf.rename()<CR>
+nnoremap <silent> <leader>R <cmd> lua vim.lsp.buf.rename()<CR>
 nnoremap <silent> <c-]>     <cmd> lua vim.lsp.buf.implementation()<CR>
 nnoremap <silent> <c-k>     <cmd> lua vim.lsp.buf.signature_help()<CR>
 nnoremap <silent> 1gD       <cmd> lua vim.lsp.buf.type_definition()<CR>
