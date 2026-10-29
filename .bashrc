@@ -63,3 +63,6 @@ eval "$(pyenv init --path)"
 
 # Setup for rust
 export PATH="$HOME/.cargo/bin:$PATH"
+
+# Added by Holistics CLI installer
+export PATH="$HOME/.holistics/bin:$PATH"
