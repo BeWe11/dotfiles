@@ -41,7 +41,12 @@ let g:neoformat_run_all_formatters = 1
 
 function! FormatFile()
     let save_pos = getpos(".")
-    exec 'Neoformat'
+    " dbt models are formatted by the dbt Fusion language server
+    if &filetype == 'sql' && luaeval('#vim.lsp.get_clients({ bufnr = 0, name = "dbt" }) > 0')
+        lua vim.lsp.buf.format({ name = 'dbt', timeout_ms = 5000 })
+    else
+        exec 'Neoformat'
+    endif
     call setpos('.', save_pos)
 endfunction
 nnoremap <leader>F :call FormatFile()<CR>

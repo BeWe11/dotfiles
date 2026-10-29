@@ -20,6 +20,64 @@ require'lspconfig'.efm.setup{
     capabilities = capabilities;
 }
 
+-- Right after typing "." the dbt server has not re-analyzed the edit yet and
+-- only offers SQL functions, which nvim-cmp then keeps filtering. Poll until
+-- it offers columns (kind Field) and reopen the completion menu.
+local dbt_completion_group = vim.api.nvim_create_augroup('DbtColumnCompletion', { clear = true })
+local function complete_columns_after_dot(bufnr)
+  vim.api.nvim_clear_autocmds({ group = dbt_completion_group, buffer = bufnr })
+  vim.api.nvim_create_autocmd('TextChangedI', {
+    group = dbt_completion_group,
+    buffer = bufnr,
+    callback = function()
+      local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+      if vim.api.nvim_get_current_line():sub(col, col) ~= '.' then return end
+      local client = vim.lsp.get_clients({ bufnr = bufnr, name = 'dbt' })[1]
+      if not client then return end
+
+      local tries = 0
+      local function poll()
+        tries = tries + 1
+        -- Stop once the user left insert mode, the line or the "." is gone
+        local cur_row = vim.api.nvim_win_get_cursor(0)[1]
+        if vim.api.nvim_get_mode().mode ~= 'i' or vim.api.nvim_get_current_buf() ~= bufnr
+            or cur_row ~= row or vim.api.nvim_get_current_line():sub(col, col) ~= '.' then
+          return
+        end
+        local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
+        client:request('textDocument/completion', params, function(err, result)
+          local items = result and (result.items or result) or {}
+          if not err and items[1] and items[1].kind == vim.lsp.protocol.CompletionItemKind.Field then
+            require('cmp').complete()
+          elseif tries < 15 then
+            vim.defer_fn(poll, 200)
+          end
+        end, bufnr)
+      end
+      vim.defer_fn(poll, 200)
+    end,
+  })
+end
+
+-- dbt Fusion language server, only started inside a dbt project
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'sql', 'yaml' },
+  callback = function(args)
+    local root = vim.fs.root(args.buf, 'dbt_project.yml')
+    if not root then return end
+    vim.lsp.start({
+      name = 'dbt',
+      -- strict enables column-level features (column completion, go-to and hover)
+      cmd = { vim.fn.expand('~/.local/bin/dbt'), 'lsp', '--project-dir', root, '--static-analysis', 'strict' },
+      root_dir = root,
+      capabilities = capabilities,
+    })
+    if args.match == 'sql' then
+      complete_columns_after_dot(args.buf)
+    end
+  end,
+})
+
 require("plugins/lsp/definition_in_tab_callbacks")
 
 vim.cmd[[
