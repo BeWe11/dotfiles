@@ -2,7 +2,6 @@ vim.cmd [[
 call plug#begin('~/.config/nvim/plugged')
 " IDE stuff
 Plug 'neovim/nvim-lspconfig'
-Plug 'nvim-lua/lsp-status.nvim'
 Plug 'hrsh7th/cmp-nvim-lsp'
 Plug 'hrsh7th/cmp-buffer'
 Plug 'hrsh7th/cmp-path'
