@@ -33,7 +33,6 @@ set nostartofline
 
 " set cursorline
 set encoding=utf8
-set termencoding=utf-8
 
 " Disable bell
 set noerrorbells
