@@ -68,7 +68,10 @@ vim.api.nvim_create_autocmd('FileType', {
     -- Not for scratch buffers like the CTE preview query
     if vim.bo[args.buf].buftype ~= '' then return end
     local root = vim.fs.root(args.buf, 'dbt_project.yml')
-    if not root then return end
+    if not root then
+      if args.match == 'sql' then dbt_cte_preview.attach_plain(args.buf) end
+      return
+    end
     vim.lsp.start({
       name = 'dbt',
       -- strict enables column-level features (column completion, go-to and hover)
@@ -86,10 +89,11 @@ vim.api.nvim_create_autocmd('FileType', {
 
 require("plugins/lsp/definition_in_tab_callbacks")
 
+vim.keymap.set('n', '<leader>R', dbt_cte_preview.new_query, { desc = 'sql: preview a new query' })
+
 vim.cmd[[
 nnoremap <silent> gd        <cmd> lua vim.lsp.buf.definition()<CR>
 nnoremap <silent> K         <cmd> lua vim.lsp.buf.hover()<CR>
-nnoremap <silent> <leader>R <cmd> lua vim.lsp.buf.rename()<CR>
 nnoremap <silent> <c-]>     <cmd> lua vim.lsp.buf.implementation()<CR>
 nnoremap <silent> <c-k>     <cmd> lua vim.lsp.buf.signature_help()<CR>
 nnoremap <silent> 1gD       <cmd> lua vim.lsp.buf.type_definition()<CR>
