@@ -52,6 +52,7 @@ rm tmux-256color
 - Install Language Servers:
   - JavaScript/TypeScript: `brew install typescript` (TypeScript 7 or newer has the language server built in: `tsc --lsp`; a project's own `tsc` is preferred when it is 7 or newer)
   - Python (basedpyright for types, ruff for linting): `brew install basedpyright ruff`
+  - HTML and Django templates: `brew install vscode-langservers-extracted`
   - dbt (language server and CTE previews, from dbt Fusion): `brew install dbt`
 
 ## MacOS
