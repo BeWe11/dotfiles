@@ -18,7 +18,7 @@ vim.pack.add({
   gh("nvim-tree/nvim-tree.lua"),
 
   -- Look
-  gh("tinted-theming/tinted-vim"),
+  gh("chriskempson/base16-vim"),
   gh("nvim-lualine/lualine.nvim"),
   gh("edkolev/tmuxline.vim"),
   gh("HiPhish/rainbow-delimiters.nvim"),

@@ -1,19 +1,16 @@
--- base16 colorschemes (tinted-vim) with a dark and a light profile, switched with F6. The
--- iTerm2 profile follows, and the choice is kept in ~/.vimprofilename.
-vim.g.tinted_colorspace = 256
+-- base16 colorschemes with a dark and a light profile, switched with F6 or
+-- :Profile. The iTerm2 profile follows, and the choice is kept in
+-- ~/.vimprofilename.
+vim.g.base16colorspace = 256
 vim.env.BAT_THEME = "base16"
 
 local themes = { dark = "base16-onedark", light = "base16-one-light" }
 
--- Changes to tinted-vim's colors, like VS Code's themes and One Dark Pro:
--- attributes (self.screen) in the color of variables instead of grey, self /
--- this in the color of types
+-- Italic comments, applied after every colorscheme change
 vim.api.nvim_create_autocmd("ColorScheme", {
   group = vim.api.nvim_create_augroup("ColorschemeTweaks", { clear = true }),
   callback = function()
-    vim.api.nvim_set_hl(0, "@variable.member", { link = "@variable" })
-    local type_color = vim.api.nvim_get_hl(0, { name = "Type", link = false }).fg
-    vim.api.nvim_set_hl(0, "@variable.builtin", { fg = type_color, italic = true })
+    vim.cmd("highlight Comment gui=italic cterm=italic")
   end,
 })
 local profile_file = vim.fn.expand("~/.vimprofilename")
