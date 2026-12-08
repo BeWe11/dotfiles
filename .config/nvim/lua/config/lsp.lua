@@ -3,9 +3,10 @@
 -- The dbt language server is started in lua/dbt/.
 local M = {}
 
-M.capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities())
+-- blink.cmp adds its completion capabilities to all vim.lsp.config servers
+-- itself, this is for servers started with vim.lsp.start (dbt)
+M.capabilities = require("blink.cmp").get_lsp_capabilities(nil, true)
 
-vim.lsp.config("*", { capabilities = M.capabilities })
 vim.lsp.enable({ "pyright", "efm" })
 
 -- Open locations (definition, declaration, ...) in a new tab. If there are

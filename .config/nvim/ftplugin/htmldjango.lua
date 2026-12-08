@@ -13,8 +13,3 @@ local surround = {
 for char, value in pairs(surround) do
   vim.b["surround_" .. string.byte(char)] = value
 end
-
-vim.b.AutoPairs = {
-  ["("] = ")", ["["] = "]", ["{"] = "}", ["'"] = "'", ['"'] = '"', ["`"] = "`",
-  ["```"] = "```", ['"""'] = '"""', ["'''"] = "'''", ["{%"] = "%}",
-}

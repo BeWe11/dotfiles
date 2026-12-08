@@ -1,7 +1,15 @@
 local map = vim.keymap.set
 
--- auto-pairs
-vim.g.AutoPairsMultilineClose = 0
+-- nvim-autopairs: close brackets and quotes, <CR> between a pair opens an
+-- indented line (via blink.cmp's <CR> fallback)
+local autopairs = require("nvim-autopairs")
+local Rule = require("nvim-autopairs.rule")
+local cond = require("nvim-autopairs.conds")
+autopairs.setup({})
+autopairs.add_rules({
+  -- Django template tags: {% %}
+  Rule("%", "%", "htmldjango"):with_pair(cond.before_text("{")),
+})
 
 -- vim-closetag
 vim.g.closetag_filenames = "*.html,*.xhtml,*.phtml"

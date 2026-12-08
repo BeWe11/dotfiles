@@ -9,12 +9,8 @@ local gh = function(repo) return "https://github.com/" .. repo end
 vim.pack.add({
   -- LSP and completion
   gh("neovim/nvim-lspconfig"),
-  gh("hrsh7th/nvim-cmp"),
-  gh("hrsh7th/cmp-nvim-lsp"),
-  gh("hrsh7th/cmp-buffer"),
-  gh("hrsh7th/cmp-path"),
-  gh("hrsh7th/cmp-cmdline"),
-  gh("onsails/lspkind.nvim"),
+  -- Release tags come with a prebuilt binary for the fuzzy matcher
+  { src = gh("saghen/blink.cmp"), version = vim.version.range("1") },
 
   -- Finding files. The fzf binary comes from Homebrew, this is only its Vim
   -- plugin, which fzf.vim builds on
@@ -31,7 +27,7 @@ vim.pack.add({
   gh("kien/rainbow_parentheses.vim"),
 
   -- Editing
-  gh("jiangmiao/auto-pairs"),
+  gh("windwp/nvim-autopairs"),
   gh("tpope/vim-surround"),
   gh("tpope/vim-unimpaired"),
   gh("michaeljsmith/vim-indent-object"),

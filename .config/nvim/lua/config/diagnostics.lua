@@ -4,8 +4,8 @@ vim.diagnostic.config({
     text = {
       [vim.diagnostic.severity.ERROR] = "\239\128\141", -- nf-fa-times
       [vim.diagnostic.severity.WARN] = "\239\129\177", -- nf-fa-warning
-      [vim.diagnostic.severity.INFO] = "\239\159\187",
-      [vim.diagnostic.severity.HINT] = "\239\159\149",
+      [vim.diagnostic.severity.INFO] = "\239\129\154", -- nf-fa-info_circle
+      [vim.diagnostic.severity.HINT] = "\239\131\171", -- nf-fa-lightbulb_o
     },
   },
   update_in_insert = false,

@@ -4,7 +4,7 @@ local cte_preview = require("dbt.cte_preview")
 local capabilities = require("config.lsp").capabilities
 
 -- Right after typing "." the dbt server has not re-analyzed the edit yet and
--- only offers SQL functions, which nvim-cmp then keeps filtering. Poll until
+-- only offers SQL functions, which blink.cmp then keeps filtering. Poll until
 -- it offers columns (kind Field) and reopen the completion menu.
 local dbt_completion_group = vim.api.nvim_create_augroup('DbtColumnCompletion', { clear = true })
 local function complete_columns_after_dot(bufnr)
@@ -31,7 +31,7 @@ local function complete_columns_after_dot(bufnr)
         client:request('textDocument/completion', params, function(err, result)
           local items = result and (result.items or result) or {}
           if not err and items[1] and items[1].kind == vim.lsp.protocol.CompletionItemKind.Field then
-            require('cmp').complete()
+            require('blink.cmp').show({ providers = { 'lsp', 'path', 'buffer' } })
           elseif tries < 15 then
             vim.defer_fn(poll, 200)
           end
