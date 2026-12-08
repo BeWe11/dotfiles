@@ -11,8 +11,9 @@ autopairs.add_rules({
   Rule("%", "%", "htmldjango"):with_pair(cond.before_text("{")),
 })
 
--- vim-closetag
-vim.g.closetag_filenames = "*.html,*.xhtml,*.phtml"
+-- nvim-ts-autotag: close HTML tags on typing ">", and rename the closing tag
+-- along with the opening one (HTML, Django templates, JSX/TSX, via Tree-sitter)
+require("nvim-ts-autotag").setup()
 
 -- tabular: align on "=", or on the text under the cursor / the selection
 map("n", "<leader>ae", ":Tab /=<CR>")

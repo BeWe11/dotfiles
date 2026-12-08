@@ -43,6 +43,10 @@
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
+    "nvim-ts-autotag": {
+      "rev": "d7220b55e16ed3c04e88086256def5d282429493",
+      "src": "https://github.com/windwp/nvim-ts-autotag"
+    },
     "nvim-web-devicons": {
       "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
@@ -62,10 +66,6 @@
     "tmuxline.vim": {
       "rev": "4119c553923212cc67f4e135e6f946dc3ec0a4d6",
       "src": "https://github.com/edkolev/tmuxline.vim"
-    },
-    "vim-closetag": {
-      "rev": "d0a562f8bdb107a50595aefe53b1a690460c3822",
-      "src": "https://github.com/alvan/vim-closetag"
     },
     "vim-fugitive": {
       "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
