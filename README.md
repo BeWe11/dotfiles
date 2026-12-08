@@ -37,7 +37,7 @@ rm tmux-256color
 
 ## Python
 
-- Run `uv tool install ruff` to have ruff for autoformatting and linting without activating an environment.
+- Run `brew install ruff` to have ruff for formatting and linting (also its language server in Neovim) without activating an environment.
 
 ## Node
 
@@ -51,8 +51,7 @@ rm tmux-256color
 
 - Install Language Servers:
   - Typescript: `npm install -g typescript typescript-language-server`
-  - Python (Pyright): `npm install -g pyright`
-  - efm (for flake8): `brew install efm-langserver`
+  - Python (basedpyright for types, ruff for linting): `brew install basedpyright ruff`
   - dbt (language server and CTE previews, from dbt Fusion): `brew install dbt`
 
 ## MacOS

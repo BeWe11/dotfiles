@@ -4,7 +4,6 @@ files=".bash_aliases \
        .bash_profile \
        .bashrc \
        .config/bat \
-       .config/efm-langserver \
        .config/nvim \
        .config/workmux \
        .gitconfig \
