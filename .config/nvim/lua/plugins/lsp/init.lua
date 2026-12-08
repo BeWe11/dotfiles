@@ -1,8 +1,9 @@
 local capabilities = require('cmp_nvim_lsp').default_capabilities(vim.lsp.protocol.make_client_capabilities())
---require'lspconfig'.tsserver.setup{capabilities=capabilities}
-require'lspconfig'.vuels.setup{capabilities=capabilities}
-require'lspconfig'.pyright.setup{
-  capabilities = capabilities;
+
+-- Server definitions (cmd, filetypes, root markers) come from nvim-lspconfig's
+-- lsp/ directory, these only add to them
+vim.lsp.config('*', { capabilities = capabilities })
+vim.lsp.config('pyright', {
   settings = {
     python = {
       analysis = {
@@ -13,12 +14,9 @@ require'lspconfig'.pyright.setup{
       }
     }
   }
-}
-
-require'lspconfig'.efm.setup{
-    filetypes = {"python"};
-    capabilities = capabilities;
-}
+})
+vim.lsp.config('efm', { filetypes = { 'python' } })
+vim.lsp.enable({ 'pyright', 'efm' })
 
 -- Right after typing "." the dbt server has not re-analyzed the edit yet and
 -- only offers SQL functions, which nvim-cmp then keeps filtering. Poll until
@@ -62,6 +60,8 @@ end
 local dbt_cte_preview = require("plugins/lsp/dbt_cte_preview")
 
 -- dbt Fusion language server, only started inside a dbt project
+local dbt_bin = vim.fn.expand('~/.local/bin/dbt')
+local dbt_missing_warned = false
 vim.api.nvim_create_autocmd('FileType', {
   pattern = { 'sql', 'yaml' },
   callback = function(args)
@@ -72,10 +72,17 @@ vim.api.nvim_create_autocmd('FileType', {
       if args.match == 'sql' then dbt_cte_preview.attach_plain(args.buf) end
       return
     end
+    if vim.fn.executable(dbt_bin) == 0 then
+      if not dbt_missing_warned then
+        dbt_missing_warned = true
+        vim.notify('dbt Fusion not found at ' .. dbt_bin .. ', not starting the dbt language server', vim.log.levels.WARN)
+      end
+      return
+    end
     vim.lsp.start({
       name = 'dbt',
       -- strict enables column-level features (column completion, go-to and hover)
-      cmd = { vim.fn.expand('~/.local/bin/dbt'), 'lsp', '--project-dir', root, '--static-analysis', 'strict' },
+      cmd = { dbt_bin, 'lsp', '--project-dir', root, '--static-analysis', 'strict' },
       root_dir = root,
       capabilities = capabilities,
       handlers = dbt_cte_preview.handlers,
@@ -87,18 +94,16 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
-require("plugins/lsp/definition_in_tab_callbacks")
+local in_tab = require("plugins/lsp/definition_in_tab_callbacks").on_list
 
 vim.keymap.set('n', '<leader>R', dbt_cte_preview.new_query, { desc = 'sql: preview a new query' })
 
-vim.cmd[[
-nnoremap <silent> gd        <cmd> lua vim.lsp.buf.definition()<CR>
-nnoremap <silent> K         <cmd> lua vim.lsp.buf.hover()<CR>
-nnoremap <silent> <c-]>     <cmd> lua vim.lsp.buf.implementation()<CR>
-nnoremap <silent> <c-k>     <cmd> lua vim.lsp.buf.signature_help()<CR>
-nnoremap <silent> 1gD       <cmd> lua vim.lsp.buf.type_definition()<CR>
-nnoremap <silent> gr        <cmd> lua vim.lsp.buf.references()<CR>
-nnoremap <silent> g0        <cmd> lua vim.lsp.buf.document_symbol()<CR>
-nnoremap <silent> gW        <cmd> lua vim.lsp.buf.workspace_symbol()<CR>
-nnoremap <silent> gD        <cmd> lua vim.lsp.buf.declaration()<CR>
-]]
+vim.keymap.set('n', 'gd', function() vim.lsp.buf.definition({ on_list = in_tab }) end, { desc = 'lsp: definition in new tab' })
+vim.keymap.set('n', 'gD', function() vim.lsp.buf.declaration({ on_list = in_tab }) end, { desc = 'lsp: declaration in new tab' })
+vim.keymap.set('n', '1gD', function() vim.lsp.buf.type_definition({ on_list = in_tab }) end, { desc = 'lsp: type definition in new tab' })
+vim.keymap.set('n', '<c-]>', function() vim.lsp.buf.implementation({ on_list = in_tab }) end, { desc = 'lsp: implementation in new tab' })
+vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = 'lsp: hover' })
+vim.keymap.set('n', '<c-k>', vim.lsp.buf.signature_help, { desc = 'lsp: signature help' })
+vim.keymap.set('n', 'gr', vim.lsp.buf.references, { desc = 'lsp: references' })
+vim.keymap.set('n', 'g0', vim.lsp.buf.document_symbol, { desc = 'lsp: document symbols' })
+vim.keymap.set('n', 'gW', vim.lsp.buf.workspace_symbol, { desc = 'lsp: workspace symbols' })

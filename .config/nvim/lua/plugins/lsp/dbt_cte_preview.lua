@@ -227,13 +227,6 @@ M.handlers = {
     waiting_for_compile = {}
     for _, waiter in ipairs(waiters) do waiter() end
   end,
-  -- nvim 0.11 ignores this request, but lenses only exist after a compile
-  ['workspace/codeLens/refresh'] = function(_, _, ctx)
-    for bufnr in pairs(vim.lsp.get_client_by_id(ctx.client_id).attached_buffers) do
-      vim.lsp.codelens.refresh({ bufnr = bufnr })
-    end
-    return vim.NIL
-  end,
 }
 
 -- Sets up a dbt model buffer
@@ -252,7 +245,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
   callback = function(args)
     local client = vim.lsp.get_client_by_id(args.data.client_id)
     if client and client.name == 'dbt' then
-      vim.lsp.codelens.refresh({ bufnr = args.buf })
+      -- Lenses only exist after a compile, enabled buffers are refreshed
+      -- when the server sends workspace/codeLens/refresh
+      vim.lsp.codelens.enable(true, { bufnr = args.buf })
     end
   end,
 })

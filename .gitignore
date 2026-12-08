@@ -8,3 +8,4 @@ Icon?
 .xvimrc
 .DS_Store
 __dbt
+.venv

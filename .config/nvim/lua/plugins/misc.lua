@@ -62,7 +62,7 @@ let g:EditorConfig_exclude_patterns = ['fugitive://.*']
 
 " key remaps
 nnoremap <leader>bw :bp\|bd #<CR>
-nnoremap <leader>ev :vsplit ~/.vimrc<CR>
+nnoremap <leader>ev :vsplit $MYVIMRC<CR>
 nnoremap <leader>lv :source $MYVIMRC<CR>
 nnoremap <silent> <S-l> :nohl<CR><C-l>
 nmap <Leader>f10 <F10>
