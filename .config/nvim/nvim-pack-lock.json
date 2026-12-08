@@ -48,10 +48,6 @@
       "rev": "558132e2221db3af26dc2f2c6756d092d48a459f",
       "src": "https://github.com/vim-scripts/ingo-library"
     },
-    "lightspeed.nvim": {
-      "rev": "fcc72d8a4d5f4ebba62d8a3a0660f88f1b5c3b05",
-      "src": "https://github.com/ggandor/lightspeed.nvim"
-    },
     "lspkind.nvim": {
       "rev": "c7274c48137396526b59d86232eabcdc7fed8a32",
       "src": "https://github.com/onsails/lspkind.nvim"
