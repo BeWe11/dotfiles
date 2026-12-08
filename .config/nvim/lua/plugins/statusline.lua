@@ -1,32 +1,67 @@
--- Replacement for lsp-status.nvim's status(), which calls the deprecated
--- vim.lsp.buf_get_clients(). Same symbols as lsp-status' defaults.
-local diagnostic_indicators = {
-  { vim.diagnostic.severity.ERROR, '\239\129\158' }, -- nf-fa-ban
-  { vim.diagnostic.severity.WARN, '\239\129\177' },  -- nf-fa-warning
-  { vim.diagnostic.severity.INFO, '🛈' },
-  { vim.diagnostic.severity.HINT, '❗' },
-}
-local indicator_ok = '\239\128\140' -- nf-fa-check
+-- lualine, laid out like vim-airline was. In tmux, tmuxline gives the tmux
+-- status bar the same colors, updated whenever the colorscheme changes.
 
-function LspStatusline()
+-- LSP part: diagnostic counts of the buffer with the symbols of the sign
+-- column (lua/config/diagnostics.lua), a check mark when there are none. Only
+-- shown when a language server is attached, a click lists the diagnostics.
+local ok_icon = "\u{f00c}" -- nf-fa-check
+
+local function lsp_status()
   if #vim.lsp.get_clients({ bufnr = 0 }) == 0 then
-    return ''
+    return ""
   end
+  local signs = vim.diagnostic.config().signs.text
   local counts = vim.diagnostic.count(0)
   local parts = {}
-  for _, indicator in ipairs(diagnostic_indicators) do
-    local count = counts[indicator[1]]
-    if count and count > 0 then
-      table.insert(parts, indicator[2] .. ' ' .. count)
+  for severity = vim.diagnostic.severity.ERROR, vim.diagnostic.severity.HINT do
+    if counts[severity] then
+      table.insert(parts, signs[severity] .. " " .. counts[severity])
     end
   end
-  if #parts == 0 then
-    table.insert(parts, indicator_ok)
-  end
-  return ' 🇻 ' .. table.concat(parts, ' ') .. ' '
+  return #parts > 0 and table.concat(parts, " ") or ok_icon
 end
 
-vim.g.airline_theme = "base16"
-vim.g.airline_powerline_fonts = 1
-vim.fn["airline#parts#define_function"]("lsp", "v:lua.LspStatusline")
-vim.g.airline_section_y = vim.fn["airline#section#create_right"]({ "ffenc", "lsp" })
+require("lualine").setup({
+  options = {
+    theme = "base16",
+  },
+  sections = {
+    lualine_a = { "mode" },
+    lualine_b = { "branch", "diff" },
+    lualine_c = { "filename" },
+    lualine_x = { "filetype" },
+    lualine_y = {
+      -- Encoding and line endings, only when they are not the usual UTF-8 and unix
+      { "encoding", cond = function() return vim.bo.fileencoding ~= "" and vim.bo.fileencoding ~= "utf-8" end },
+      { "fileformat", icons_enabled = false, cond = function() return vim.bo.fileformat ~= "unix" end },
+      -- Same list as <leader>D
+      { lsp_status, on_click = function() vim.diagnostic.setloclist() end },
+    },
+    lualine_z = { "progress", "location" },
+  },
+})
+
+-- tmux status bar colors from lualine's normal mode sections
+local function tmux_colors()
+  local function section(name)
+    local hl = vim.api.nvim_get_hl(0, { name = "lualine_" .. name .. "_normal", link = false })
+    if not hl.fg or not hl.bg then return nil end
+    return { string.format("#%06x", hl.fg), string.format("#%06x", hl.bg), hl.bold and "bold" or "none" }
+  end
+  local a, b, c = section("a"), section("b"), section("c")
+  if not (a and b and c) then return end
+  vim.fn["tmuxline#api#set_theme"]({
+    a = a, b = b, c = c, x = c, y = b, z = a,
+    bg = c, win = c, cwin = b,
+    -- windows with activity get the mode color
+    ["win.activity"] = { a[2], c[2], "none" },
+  })
+end
+
+if vim.env.TMUX then
+  vim.api.nvim_create_autocmd({ "VimEnter", "ColorScheme" }, {
+    group = vim.api.nvim_create_augroup("TmuxlineColors", { clear = true }),
+    -- After lualine has updated its highlights for the new colorscheme
+    callback = function() vim.schedule(tmux_colors) end,
+  })
+end

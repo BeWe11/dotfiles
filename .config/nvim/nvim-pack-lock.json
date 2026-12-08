@@ -29,6 +29,10 @@
       "rev": "558132e2221db3af26dc2f2c6756d092d48a459f",
       "src": "https://github.com/vim-scripts/ingo-library"
     },
+    "lualine.nvim": {
+      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
+      "src": "https://github.com/nvim-lualine/lualine.nvim"
+    },
     "nvim-autopairs": {
       "rev": "3172f40c16563db871a58f20d205c710ad782311",
       "src": "https://github.com/windwp/nvim-autopairs"
@@ -61,14 +65,6 @@
     "tmuxline.vim": {
       "rev": "4119c553923212cc67f4e135e6f946dc3ec0a4d6",
       "src": "https://github.com/edkolev/tmuxline.vim"
-    },
-    "vim-airline": {
-      "rev": "059052c8ed4252e90398271c831a9aafd35a84c9",
-      "src": "https://github.com/vim-airline/vim-airline"
-    },
-    "vim-airline-themes": {
-      "rev": "77aab8c6cf7179ddb8a05741da7e358a86b2c3ab",
-      "src": "https://github.com/vim-airline/vim-airline-themes"
     },
     "vim-closetag": {
       "rev": "d0a562f8bdb107a50595aefe53b1a690460c3822",

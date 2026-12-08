@@ -19,8 +19,7 @@ vim.pack.add({
 
   -- Look
   gh("chriskempson/base16-vim"),
-  gh("vim-airline/vim-airline"),
-  gh("vim-airline/vim-airline-themes"),
+  gh("nvim-lualine/lualine.nvim"),
   gh("edkolev/tmuxline.vim"),
   gh("HiPhish/rainbow-delimiters.nvim"),
 
