@@ -41,6 +41,20 @@ require("lualine").setup({
   },
 })
 
+-- tmux status bar layout: tmuxline's powerline preset, with the agent status
+-- of workmux after the window names (workmux's own format changes are
+-- disabled in .config/workmux/config.yaml, they would keep the old colors)
+local window = { "#I", "#W#{?@workmux_status, #{@workmux_status},}" }
+vim.g.tmuxline_preset = {
+  a = "#S",
+  win = window,
+  cwin = window,
+  y = { "%Y-%m-%d", "%H:%M" },
+  z = "#h",
+  options = { ["status-justify"] = "left" },
+  win_options = { ["window-status-activity-style"] = "none" },
+}
+
 -- tmux status bar colors from lualine's normal mode sections
 local function tmux_colors()
   local function section(name)

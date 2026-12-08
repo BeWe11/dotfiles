@@ -2,6 +2,8 @@ nerdfont: true
 stale_after: 48h
 base_branch: auto
 mode: session
+# tmuxline in Neovim adds the agent status to the window list
+status_format: false
 
 sidebar:
   group_by: project
