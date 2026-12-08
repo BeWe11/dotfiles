@@ -29,6 +29,11 @@
       "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
+    "nvim-surround": {
+      "rev": "2e93e154de9ff326def6480a4358bfc149d5da2c",
+      "src": "https://github.com/kylechui/nvim-surround",
+      "version": "4.0.0 - 5.0.0"
+    },
     "nvim-tree.lua": {
       "rev": "63b7330372413763319678e97cd8fba525d64994",
       "src": "https://github.com/nvim-tree/nvim-tree.lua"
@@ -77,10 +82,6 @@
     "vim-python-pep8-indent": {
       "rev": "60ba5e11a61618c0344e2db190210145083c91f8",
       "src": "https://github.com/Vimjas/vim-python-pep8-indent"
-    },
-    "vim-surround": {
-      "rev": "3d188ed2113431cf8dac77be61b842acb64433d9",
-      "src": "https://github.com/tpope/vim-surround"
     },
     "vim-test": {
       "rev": "7cedbe013261eafb3cbb0c80a3bede1b27e7311e",

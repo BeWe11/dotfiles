@@ -25,7 +25,7 @@ vim.pack.add({
 
   -- Editing
   gh("windwp/nvim-autopairs"),
-  gh("tpope/vim-surround"),
+  { src = gh("kylechui/nvim-surround"), version = vim.version.range("4") },
   gh("tpope/vim-unimpaired"),
   gh("michaeljsmith/vim-indent-object"),
   gh("godlygeek/tabular"),
