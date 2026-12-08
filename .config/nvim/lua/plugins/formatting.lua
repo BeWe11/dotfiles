@@ -1,54 +1,39 @@
--- neoformat, Vimscript until it is replaced by conform.nvim
-vim.cmd [[
-" Neoformat options
-let g:neoformat_python_ruffimports = {
-            \ 'exe': 'ruff',
-            \ 'args': [
-            \    'check',
-            \    '--fix',
-            \    '--select I',
-            \    '-q',
-            \    '-',
-            \],
-            \ 'stdin': 1,
-            \ }
-let g:neoformat_enabled_python = ['ruff', 'ruffimports']
-let g:neoformat_enabled_javascript = ['prettier']
-let g:neoformat_enabled_typescript = ['prettier']
-let g:neoformat_enabled_html = ['prettier']
-let g:neoformat_htmldjango_jsbeautify = {
-            \ 'exe': 'js-beautify',
-            \ 'args': [
-            \    '--type html',
-            \    '--indent-size 2',
-            \    '--templating django',
-            \],
-            \ 'stdin': 1,
-            \ }
-let g:neoformat_enabled_htmldjango = ['jsbeautify']
-let g:neoformat_cpp_clangformat = {
-            \ 'exe': 'clang-format',
-            \ 'args': ['-assume-filename=file.cpp', '-style=google'],
-            \ 'stdin': 1,
-            \ }
-" XXX: This format command does not work reliably right now
-let g:neoformat_enabled_sql = ['sqlfluff']
-let g:neoformat_sql_sqlfluff = {
-            \ 'exe': 'sqlfluff',
-            \ 'args': ['fix', '--force', '--nocolor', '-'],
-            \ 'stdin': 1,
-            \ }
-let g:neoformat_run_all_formatters = 1
+-- conform.nvim: format the buffer with <leader>F. Formatters come from the
+-- project (node_modules/.bin, the active virtualenv) or $PATH; :ConformInfo
+-- shows which ones are available for the current buffer.
+local conform = require("conform")
 
-function! FormatFile()
-    let save_pos = getpos(".")
-    " dbt models are formatted by the dbt Fusion language server
-    if &filetype == 'sql' && luaeval('#vim.lsp.get_clients({ bufnr = 0, name = "dbt" }) > 0')
-        lua vim.lsp.buf.format({ name = 'dbt', timeout_ms = 5000 })
-    else
-        exec 'Neoformat'
-    endif
-    call setpos('.', save_pos)
-endfunction
-nnoremap <leader>F :call FormatFile()<CR>
-]]
+conform.setup({
+  formatters_by_ft = {
+    -- All listed formatters run, one after the other
+    python = { "ruff_organize_imports", "ruff_format" },
+    javascript = { "prettier" },
+    typescript = { "prettier" },
+    html = { "prettier" },
+    htmldjango = { "js_beautify_django" },
+    sql = { "sqlfluff" },
+  },
+  formatters = {
+    js_beautify_django = {
+      command = require("conform.util").from_node_modules("js-beautify"),
+      args = { "--type", "html", "--indent-size", "2", "--templating", "django" },
+      stdin = true,
+    },
+    -- sqlfluff exits with 1 when it fixed what it could but violations remain
+    sqlfluff = { exit_codes = { 0, 1 } },
+  },
+  default_format_opts = {
+    -- Filetypes without a formatter use the language server, if it can format
+    lsp_format = "fallback",
+    timeout_ms = 5000,
+  },
+})
+
+vim.keymap.set("n", "<leader>F", function()
+  -- dbt models are formatted by the dbt Fusion language server only
+  if #vim.lsp.get_clients({ bufnr = 0, name = "dbt" }) > 0 then
+    conform.format({ lsp_format = "prefer", name = "dbt" })
+  else
+    conform.format()
+  end
+end, { desc = "Format buffer" })

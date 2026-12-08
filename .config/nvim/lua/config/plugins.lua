@@ -34,7 +34,7 @@ vim.pack.add({
   gh("nelstrom/vim-visual-star-search"),
   gh("godlygeek/tabular"),
   gh("alvan/vim-closetag"),
-  gh("sbdchd/neoformat"),
+  gh("stevearc/conform.nvim"),
 
   -- Navigation
   gh("christoomey/vim-tmux-navigator"),
