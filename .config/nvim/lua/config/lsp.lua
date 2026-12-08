@@ -37,8 +37,8 @@ map("n", "gD", function() vim.lsp.buf.declaration({ on_list = in_tab }) end, { d
 map("n", "1gD", function() vim.lsp.buf.type_definition({ on_list = in_tab }) end, { desc = "lsp: type definition in new tab" })
 map("n", "<c-]>", function() vim.lsp.buf.implementation({ on_list = in_tab }) end, { desc = "lsp: implementation in new tab" })
 map("n", "K", vim.lsp.buf.hover, { desc = "lsp: hover" })
-map("n", "gr", vim.lsp.buf.references, { desc = "lsp: references" })
-map("n", "g0", vim.lsp.buf.document_symbol, { desc = "lsp: document symbols" })
-map("n", "gW", vim.lsp.buf.workspace_symbol, { desc = "lsp: workspace symbols" })
+-- Neovim's grn (rename), gra (code action), grr (references), gri
+-- (implementation), grt (type definition) and gO (symbols) work as they are,
+-- fzf-lua shows the lists (lua/plugins/fzf.lua)
 
 return M

@@ -23,6 +23,14 @@ fzf.setup({
   },
   -- Match the line text only, not the file name
   grep = { fzf_opts = { ["--exact"] = true } },
+  -- LSP lists with the preview shown: the code around each location, the
+  -- change a code action would make
+  lsp = {
+    winopts = { preview = { hidden = false } },
+    includeDeclaration = false, -- references: only the uses
+    symbols = { winopts = { preview = { hidden = false } } },
+    code_actions = { winopts = { preview = { hidden = false } } },
+  },
   git = {
     commits = {
       winopts = { preview = { horizontal = "right:70%", hidden = false } },
@@ -38,6 +46,9 @@ fzf.setup({
     },
   },
 })
+
+-- Every vim.ui.select list (code actions, plugin prompts) in fzf-lua
+fzf.register_ui_select()
 
 local fullscreen = { winopts = { fullscreen = true, preview = { hidden = false } } }
 -- fzf-lua writes into the options it gets (grep_visual stores the selection
@@ -63,3 +74,12 @@ map("n", "<leader>fC", picker("git_commits", { winopts = { fullscreen = true } }
 -- In visual mode only the commits touching the selected lines
 map({ "n", "x" }, "<leader>fl", picker("git_bcommits"), { desc = "Buffer commits" })
 map({ "n", "x" }, "<leader>fL", picker("git_bcommits", { winopts = { fullscreen = true } }), { desc = "Buffer commits (fullscreen)" })
+
+-- LSP, on Neovim's default keys
+map("n", "grr", picker("lsp_references"), { desc = "lsp: references" })
+map({ "n", "x" }, "gra", picker("lsp_code_actions"), { desc = "lsp: code action" })
+map("n", "gri", picker("lsp_implementations"), { desc = "lsp: implementation" })
+map("n", "grt", picker("lsp_typedefs"), { desc = "lsp: type definition" })
+map("n", "gO", picker("lsp_document_symbols"), { desc = "lsp: symbols of the file" })
+-- Symbols of the whole project, searched while typing
+map("n", "gW", picker("lsp_live_workspace_symbols"), { desc = "lsp: symbols of the project" })
