@@ -1,7 +1,3 @@
-local t = function(str)
-    return vim.api.nvim_replace_termcodes(str, true, true, true)
-end
-
 local lspkind = require('lspkind')
 
 local cmp = require'cmp'
@@ -15,9 +11,11 @@ formatting = {
     },
     snippet = {
       expand = function(args)
-        vim.fn["UltiSnips#Anon"](args.body)
+        vim.snippet.expand(args.body)
       end,
     },
+    -- <Tab> / <S-Tab>: select in the completion menu, else jump between the
+    -- fields of an expanded LSP snippet (e.g. function arguments)
     mapping = {
       ["<Tab>"] = cmp.mapping({
           c = function()
@@ -30,15 +28,15 @@ formatting = {
           i = function(fallback)
               if cmp.visible() then
                   cmp.select_next_item({ behavior = cmp.SelectBehavior.Insert })
-              elseif vim.fn["UltiSnips#CanJumpForwards"]() == 1 then
-                  vim.api.nvim_feedkeys(t("<Plug>(ultisnips_jump_forward)"), 'm', true)
+              elseif vim.snippet.active({ direction = 1 }) then
+                  vim.snippet.jump(1)
               else
                   fallback()
               end
           end,
           s = function(fallback)
-              if vim.fn["UltiSnips#CanJumpForwards"]() == 1 then
-                  vim.api.nvim_feedkeys(t("<Plug>(ultisnips_jump_forward)"), 'm', true)
+              if vim.snippet.active({ direction = 1 }) then
+                  vim.snippet.jump(1)
               else
                   fallback()
               end
@@ -55,15 +53,15 @@ formatting = {
           i = function(fallback)
               if cmp.visible() then
                   cmp.select_prev_item({ behavior = cmp.SelectBehavior.Insert })
-              elseif vim.fn["UltiSnips#CanJumpBackwards"]() == 1 then
-                  return vim.api.nvim_feedkeys( t("<Plug>(ultisnips_jump_backward)"), 'm', true)
+              elseif vim.snippet.active({ direction = -1 }) then
+                  vim.snippet.jump(-1)
               else
                   fallback()
               end
           end,
           s = function(fallback)
-              if vim.fn["UltiSnips#CanJumpBackwards"]() == 1 then
-                  return vim.api.nvim_feedkeys( t("<Plug>(ultisnips_jump_backward)"), 'm', true)
+              if vim.snippet.active({ direction = -1 }) then
+                  vim.snippet.jump(-1)
               else
                   fallback()
               end
@@ -74,7 +72,6 @@ formatting = {
     },
     sources = cmp.config.sources({
       { name = 'nvim_lsp' },
-      { name = 'ultisnips' },
     }, {
       { name = 'buffer' },
     })

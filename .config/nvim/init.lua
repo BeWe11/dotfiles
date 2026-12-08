@@ -1,8 +1,7 @@
 vim.g.mapleader = ";"
 
--- Python host for UltiSnips, a uv venv created by install.sh
-vim.g.python3_host_prog = vim.fn.expand("~/dotfiles/.venv/bin/python")
--- Unused providers
+-- Providers for plugins written in other languages, none are used
+vim.g.loaded_python3_provider = 0
 vim.g.loaded_node_provider = 0
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_ruby_provider = 0

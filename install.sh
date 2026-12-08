@@ -43,15 +43,4 @@ for file in $files; do
     fi
 done
 
-# Python host for Neovim (UltiSnips needs it), see python3_host_prog in init.lua
-if command -v uv >/dev/null 2>&1
-then
-    echo "Creating Neovim python host in $dir/.venv..."
-    uv venv --allow-existing $dir/.venv
-    uv pip install --python $dir/.venv/bin/python pynvim
-    echo "...done!"
-else
-    echo "uv not found, skipping the Neovim python host (brew install uv, then rerun)"
-fi
-
 source ~/.zprofile

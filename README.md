@@ -36,7 +36,6 @@ rm tmux-256color
 
 ## Python
 
-- `install.sh` creates the Neovim Python host in `~/dotfiles/.venv` with uv (needed by UltiSnips).
 - Run `uv tool install ruff` to have ruff for autoformatting and linting without activating an environment.
 
 ## Node

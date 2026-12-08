@@ -16,11 +16,6 @@ vim.pack.add({
   gh("hrsh7th/cmp-cmdline"),
   gh("onsails/lspkind.nvim"),
 
-  -- Snippets
-  gh("SirVer/ultisnips"),
-  gh("quangnguyen30192/cmp-nvim-ultisnips"),
-  gh("honza/vim-snippets"),
-
   -- Finding files. The fzf binary comes from Homebrew, this is only its Vim
   -- plugin, which fzf.vim builds on
   gh("junegunn/fzf"),

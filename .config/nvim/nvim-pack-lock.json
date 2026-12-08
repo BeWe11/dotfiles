@@ -24,10 +24,6 @@
       "rev": "cd4ee08a988deb47ac3726f418fb27fe1a95729d",
       "src": "https://github.com/hrsh7th/cmp-nvim-lsp"
     },
-    "cmp-nvim-ultisnips": {
-      "rev": "7773477d99e9cefbbf956b820fb784b87643d89e",
-      "src": "https://github.com/quangnguyen30192/cmp-nvim-ultisnips"
-    },
     "cmp-path": {
       "rev": "c642487086dbd9a93160e1679a1327be111cbc25",
       "src": "https://github.com/hrsh7th/cmp-path"
@@ -92,10 +88,6 @@
       "rev": "4740441db1e070ef8366c888c658000dd032e4cb",
       "src": "https://github.com/leafgarland/typescript-vim"
     },
-    "ultisnips": {
-      "rev": "9340b728aac574ca2b949cd5aae8bfe11aa080f6",
-      "src": "https://github.com/SirVer/ultisnips"
-    },
     "vim-airline": {
       "rev": "059052c8ed4252e90398271c831a9aafd35a84c9",
       "src": "https://github.com/vim-airline/vim-airline"
@@ -123,10 +115,6 @@
     "vim-python-pep8-indent": {
       "rev": "60ba5e11a61618c0344e2db190210145083c91f8",
       "src": "https://github.com/Vimjas/vim-python-pep8-indent"
-    },
-    "vim-snippets": {
-      "rev": "ededcf7581962ee616cadab360d5966f3307f11a",
-      "src": "https://github.com/honza/vim-snippets"
     },
     "vim-surround": {
       "rev": "3d188ed2113431cf8dac77be61b842acb64433d9",
