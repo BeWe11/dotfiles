@@ -40,8 +40,10 @@ fzf.setup({
 })
 
 local fullscreen = { winopts = { fullscreen = true, preview = { hidden = false } } }
+-- fzf-lua writes into the options it gets (grep_visual stores the selection
+-- as the search), so every call gets its own copy
 local function picker(name, opts)
-  return function() fzf[name](opts) end
+  return function() fzf[name](vim.deepcopy(opts)) end
 end
 
 local map = vim.keymap.set
