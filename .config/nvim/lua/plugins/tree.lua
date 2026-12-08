@@ -11,4 +11,4 @@ require("nvim-tree").setup({
     },
 })
 
-vim.keymap.set("n", "<leader>fn", ":NvimTreeToggle<CR>")
+vim.keymap.set("n", "<leader>fn", ":NvimTreeToggle<CR>", { desc = "File tree" })

@@ -32,6 +32,8 @@ vim.pack.add({
 
   -- Navigation
   gh("christoomey/vim-tmux-navigator"),
+  -- Shows which keys can follow a prefix (<leader>, g, z, ...)
+  gh("folke/which-key.nvim"),
 
   -- Tools
   gh("tpope/vim-fugitive"),

@@ -1,14 +1,14 @@
 -- fugitive
 local map = vim.keymap.set
-map("n", "<leader>ge", ":Gedit<CR>")
-map("n", "<leader>gE", ":Gvsplit<CR>")
-map("n", "<leader>gd", ":Gvdiffsplit<CR>")
-map("n", "<leader>gD", ":Gvdiffsplit HEAD^<CR>")
-map("n", "<leader>gs", ":Git<CR>")
+map("n", "<leader>ge", ":Gedit<CR>", { desc = "Git: index version of the file" })
+map("n", "<leader>gE", ":Gvsplit<CR>", { desc = "Git: index version in a split" })
+map("n", "<leader>gd", ":Gvdiffsplit<CR>", { desc = "Git: diff against the index" })
+map("n", "<leader>gD", ":Gvdiffsplit HEAD^<CR>", { desc = "Git: diff against the previous commit" })
+map("n", "<leader>gs", ":Git<CR>", { desc = "Git status" })
 map("n", "<leader>gS", ":Git<CR><C-w>T", { desc = "Git status in a new tab" })
 map("n", "<leader>gl", ":silent! 0Gclog<CR>", { desc = "History of the current file" })
-map("v", "<leader>gb", ":Git blame<CR>")
-map("n", "<leader>gp", ":Git push<CR>")
+map("v", "<leader>gb", ":Git blame<CR>", { desc = "Git blame" })
+map("n", "<leader>gp", ":Git push<CR>", { desc = "Git push" })
 
 -- Git's colors: status headings like `git status` and the commit message
 -- (unstaged red, staged green, untracked yellow), commit hashes yellow like

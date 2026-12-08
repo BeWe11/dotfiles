@@ -17,7 +17,6 @@ autopairs.add_rules({
 require("nvim-ts-autotag").setup()
 
 -- tabular: align on "=", or on the text under the cursor / the selection
-map("n", "<leader>ae", ":Tab /=<CR>")
-map("x", "<leader>ae", ":Tab /=<CR>")
-map("n", "<leader>ac", 'y :Tab /<C-R>"<CR>')
-map("x", "<leader>ac", 'y :Tab /<C-R>"<CR>')
+map({ "n", "x" }, "<leader>ae", ":Tab /=<CR>", { desc = "Align on =" })
+map("n", "<leader>ac", 'y :Tab /<C-R>"<CR>', { desc = "Align on the character under the cursor" })
+map("x", "<leader>ac", 'y :Tab /<C-R>"<CR>', { desc = "Align on the selection" })
