@@ -79,10 +79,6 @@
       "rev": "60ba5e11a61618c0344e2db190210145083c91f8",
       "src": "https://github.com/Vimjas/vim-python-pep8-indent"
     },
-    "vim-test": {
-      "rev": "7cedbe013261eafb3cbb0c80a3bede1b27e7311e",
-      "src": "https://github.com/vim-test/vim-test"
-    },
     "vim-tmux-navigator": {
       "rev": "fb217852efb294a50a10507fc8d53709696b6e23",
       "src": "https://github.com/christoomey/vim-tmux-navigator"
