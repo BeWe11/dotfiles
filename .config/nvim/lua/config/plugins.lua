@@ -37,6 +37,8 @@ vim.pack.add({
   gh("tpope/vim-fugitive"),
   gh("lewis6991/gitsigns.nvim"),
   gh("hat0uma/csvview.nvim"),
+  -- JSON schemas for jsonls and yamlls (package.json, GitHub Actions, dbt, ...)
+  gh("b0o/SchemaStore.nvim"),
 
   -- Languages. nvim-treesitter installs the Tree-sitter parsers (built with
   -- the tree-sitter CLI from Homebrew), Neovim does the highlighting
