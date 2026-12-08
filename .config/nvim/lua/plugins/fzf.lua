@@ -1,4 +1,8 @@
 vim.cmd [[
+" Open fzf in a floating window inside Neovim. In tmux, fzf.vim defaults to a
+" tmux floating pane, where the tmux navigator bindings take C-j/C-k away
+let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.6 } }
+
 " use ripgrep instead of ag in fzf
 command! -bang -nargs=* Find
   \ call fzf#vim#grep(
