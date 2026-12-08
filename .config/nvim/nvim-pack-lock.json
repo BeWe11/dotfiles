@@ -101,10 +101,6 @@
     "vim-unimpaired": {
       "rev": "db65482581a28e4ccf355be297f1864a4e66985c",
       "src": "https://github.com/tpope/vim-unimpaired"
-    },
-    "vim-visual-star-search": {
-      "rev": "37259722f45996733fd309add61385a4ad88bdb9",
-      "src": "https://github.com/nelstrom/vim-visual-star-search"
     }
   }
 }

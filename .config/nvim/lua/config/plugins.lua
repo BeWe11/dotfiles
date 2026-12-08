@@ -28,7 +28,6 @@ vim.pack.add({
   gh("tpope/vim-surround"),
   gh("tpope/vim-unimpaired"),
   gh("michaeljsmith/vim-indent-object"),
-  gh("nelstrom/vim-visual-star-search"),
   gh("godlygeek/tabular"),
   gh("alvan/vim-closetag"),
   gh("stevearc/conform.nvim"),
