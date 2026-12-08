@@ -1,20 +1,8 @@
 local map = vim.keymap.set
 
--- EnhancedJumps: jumps that center the cursor, and only switch buffers after
--- notifying first (with a minimal delay)
-vim.g.stopFirstAndNotifyTimeoutLen = 1
-local jumps = {
-  ["<C-O>"] = "Older",
-  ["<C-I>"] = "Newer",
-  ["g<C-O>"] = "LocalOlder",
-  ["g<C-I>"] = "LocalNewer",
-  ["<Leader><C-O>"] = "RemoteOlder",
-  ["<Leader><C-I>"] = "RemoteNewer",
-  ["g;"] = "FarFallbackChangeOlder",
-  ["g,"] = "FarFallbackChangeNewer",
-}
-for lhs, jump in pairs(jumps) do
-  map("n", lhs, "<Plug>EnhancedJumps" .. jump .. " zz", { remap = true })
+-- Jump list and change list, centering the cursor
+for _, key in ipairs({ "<C-o>", "<C-i>", "g;", "g," }) do
+  map("n", key, key .. "zz")
 end
 
 -- vim-tmux-navigator: only left and right, C-j / C-k scroll (config/keymaps.lua)

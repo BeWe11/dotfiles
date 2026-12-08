@@ -34,8 +34,6 @@ vim.pack.add({
 
   -- Navigation
   gh("christoomey/vim-tmux-navigator"),
-  gh("vim-scripts/ingo-library"),
-  gh("vim-scripts/EnhancedJumps"),
 
   -- Tools
   gh("tpope/vim-fugitive"),

@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "EnhancedJumps": {
-      "rev": "cdfcab8e25983d5e93241fa719e275dc4dc66359",
-      "src": "https://github.com/vim-scripts/EnhancedJumps"
-    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
@@ -20,10 +16,6 @@
     "fzf-lua": {
       "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
       "src": "https://github.com/ibhagwan/fzf-lua"
-    },
-    "ingo-library": {
-      "rev": "558132e2221db3af26dc2f2c6756d092d48a459f",
-      "src": "https://github.com/vim-scripts/ingo-library"
     },
     "lualine.nvim": {
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
