@@ -26,7 +26,6 @@ vim.pack.add({
   -- Editing
   gh("windwp/nvim-autopairs"),
   { src = gh("kylechui/nvim-surround"), version = vim.version.range("4") },
-  gh("tpope/vim-unimpaired"),
   gh("godlygeek/tabular"),
   gh("alvan/vim-closetag"),
   gh("stevearc/conform.nvim"),

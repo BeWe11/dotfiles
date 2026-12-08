@@ -16,6 +16,9 @@ map("n", "<C-j>", "<C-d>zz")
 map("n", "<C-k>", "<C-u>zz")
 map("n", "[c", "[czz")
 map("n", "]c", "]czz")
+-- Quickfix entries, like Neovim's [q / ]q (with a count), centered
+map("n", "[q", "<Cmd>exe v:count1 'cprevious'<CR>zz", { desc = "Previous quickfix entry" })
+map("n", "]q", "<Cmd>exe v:count1 'cnext'<CR>zz", { desc = "Next quickfix entry" })
 -- Move by screen line in wrapped text
 for _, key in ipairs({ "k", "j", "0", "$" }) do
   map("", key, "g" .. key, { silent = true })
