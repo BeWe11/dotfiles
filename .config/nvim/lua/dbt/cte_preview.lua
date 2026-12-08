@@ -12,9 +12,8 @@ local M = {}
 -- Queries always run through dbt show. Outside a dbt project they use the
 -- project of the last preview, or else this one.
 local default_project = '~/projects/teveo-dbt-repository'
-local default_bin = '~/.local/bin/dbt'
 
-local last = { bin = nil, root = nil }
+local last = { root = nil }
 local previews = 0
 
 -- Closing the tab wipes its buffers
@@ -46,7 +45,7 @@ local function run_query(preview)
   local run = preview.run
   set_result(preview, { 'Running...' })
   vim.system(
-    { preview.bin, 'show', '--project-dir', preview.root, '--inline', sql, '--limit', '500', '--output', 'csv', '--quiet' },
+    { 'dbt', 'show', '--project-dir', preview.root, '--inline', sql, '--limit', '500', '--output', 'csv', '--quiet' },
     { cwd = preview.root, text = true },
     vim.schedule_wrap(function(res)
       -- A newer run already replaced this one
@@ -67,12 +66,12 @@ local function run_query(preview)
   )
 end
 
--- Opens a new preview tab whose queries run with the dbt binary in the
+-- Opens a new preview tab whose queries run with dbt show in the
 -- project at root
-local function new_preview(bin, root)
-  last.bin, last.root = bin, root
+local function new_preview(root)
+  last.root = root
   previews = previews + 1
-  local preview = { bin = bin, root = root, run = 0 }
+  local preview = { root = root, run = 0 }
   preview.query_buf = scratch_buffer('dbt preview query ' .. previews, 'sql')
   preview.result_buf = scratch_buffer('dbt preview result ' .. previews)
   for _, buf in ipairs({ preview.query_buf, preview.result_buf }) do
@@ -90,7 +89,7 @@ end
 -- The dbt project the buffer belongs to, otherwise the one of the last preview
 local function project_of(bufnr)
   local root = vim.bo[bufnr].buftype == '' and vim.fs.root(bufnr, 'dbt_project.yml')
-  return last.bin or vim.fn.expand(default_bin), root or last.root or vim.fn.expand(default_project)
+  return root or last.root or vim.fn.expand(default_project)
 end
 
 -- Puts the lines into the query buffer, with the ones before fold_until
@@ -165,7 +164,7 @@ end
 
 vim.lsp.commands['dbt.previewCte'] = function(command, ctx)
   local client = vim.lsp.get_client_by_id(ctx.client_id)
-  preview_cte(new_preview(client.config.cmd[1], client.root_dir), command.arguments[2])
+  preview_cte(new_preview(client.root_dir), command.arguments[2])
 end
 
 -- Saving recompiles the model, which moves the CTE offsets. Until the
@@ -198,7 +197,7 @@ local function preview_cte_under_cursor(bufnr)
         if preview then set_result(preview, { 'dbt: no CTE at cursor' }) end
         return vim.notify('dbt: no CTE at cursor', vim.log.levels.WARN)
       end
-      preview_cte(preview or new_preview(client.config.cmd[1], client.root_dir), cte.command.arguments[2])
+      preview_cte(preview or new_preview(client.root_dir), cte.command.arguments[2])
     end, bufnr)
   end
 
@@ -211,7 +210,7 @@ local function preview_cte_under_cursor(bufnr)
     end
     table.insert(waiting_for_compile, start)
     vim.cmd('silent write')
-    preview = new_preview(client.config.cmd[1], client.root_dir)
+    preview = new_preview(client.root_dir)
     set_result(preview, { 'Waiting for dbt to compile...' })
     -- In case the save did not trigger a compile
     vim.defer_fn(start, 5000)

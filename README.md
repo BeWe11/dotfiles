@@ -8,7 +8,7 @@
 ## Terminal
 
 - Download [iTerm2](https://iterm2.com/), then
-  - Download [this font](https://github.com/ryanoasis/nerd-fonts/releases/download/v2.1.0/JetBrainsMono.zip)
+  - Download [JetBrains Mono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip) (v3 or later, the Neovim icons use v3 codepoints) and install all of its fonts
   - Configure iTerm2 to use the `com.googlecode.iterm2.plist` file as its settings file
 
 - Download and install [Homebrew](https://brew.sh/), then install the following brew packages:
@@ -53,6 +53,7 @@ rm tmux-256color
   - Typescript: `npm install -g typescript typescript-language-server`
   - Python (Pyright): `npm install -g pyright`
   - efm (for flake8): `brew install efm-langserver`
+  - dbt (language server and CTE previews, from dbt Fusion): `brew install dbt`
 
 ## MacOS
 

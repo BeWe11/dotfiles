@@ -43,8 +43,6 @@ local function complete_columns_after_dot(bufnr)
 end
 
 -- dbt Fusion language server, only started inside a dbt project
-local dbt_bin = vim.fn.expand('~/.local/bin/dbt')
-local dbt_missing_warned = false
 vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('DbtLsp', { clear = true }),
   pattern = { 'sql', 'yaml' },
@@ -56,17 +54,10 @@ vim.api.nvim_create_autocmd('FileType', {
       if args.match == 'sql' then cte_preview.attach_plain(args.buf) end
       return
     end
-    if vim.fn.executable(dbt_bin) == 0 then
-      if not dbt_missing_warned then
-        dbt_missing_warned = true
-        vim.notify('dbt Fusion not found at ' .. dbt_bin .. ', not starting the dbt language server', vim.log.levels.WARN)
-      end
-      return
-    end
     vim.lsp.start({
       name = 'dbt',
       -- strict enables column-level features (column completion, go-to and hover)
-      cmd = { dbt_bin, 'lsp', '--project-dir', root, '--static-analysis', 'strict' },
+      cmd = { 'dbt', 'lsp', '--project-dir', root, '--static-analysis', 'strict' },
       root_dir = root,
       capabilities = capabilities,
       handlers = cte_preview.handlers,
