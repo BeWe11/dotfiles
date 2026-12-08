@@ -1,67 +1,63 @@
--- Open fzf in a floating window inside Neovim. In tmux, fzf.vim defaults to a
--- tmux floating pane, where the tmux navigator bindings take C-j/C-k away
-vim.g.fzf_layout = { window = { width = 0.9, height = 0.6 } }
+-- fzf-lua: fuzzy finding in a floating window. Previews start hidden (toggle
+-- with ?), the capitalised mappings open fullscreen with the preview shown.
+-- Every picker is also available as :FzfLua <picker>.
+local fzf = require("fzf-lua")
 
--- Take the colors from the colorscheme
-vim.g.fzf_colors = {
-  fg = { "fg", "Normal" },
-  bg = { "bg", "Normal" },
-  hl = { "fg", "Comment" },
-  ["fg+"] = { "fg", "CursorLine", "CursorColumn", "Normal" },
-  ["bg+"] = { "bg", "CursorLine", "CursorColumn" },
-  ["hl+"] = { "fg", "Statement" },
-  info = { "fg", "PreProc" },
-  border = { "fg", "Ignore" },
-  prompt = { "fg", "Conditional" },
-  pointer = { "fg", "Exception" },
-  marker = { "fg", "Keyword" },
-  spinner = { "fg", "Label" },
-  header = { "fg", "Comment" },
-}
+fzf.setup({
+  fzf_colors = true, -- take the colors from the colorscheme
+  -- fzf's own layout: prompt at the bottom, best match right above it
+  fzf_opts = { ["--layout"] = "default" },
+  winopts = {
+    width = 0.9,
+    height = 0.6,
+    preview = { layout = "horizontal", horizontal = "right:50%", hidden = true },
+  },
+  keymap = {
+    -- [1] = true keeps the default bindings
+    builtin = { true, ["?"] = "toggle-preview" }, -- Neovim previewer (files)
+    fzf = { true, ["?"] = "toggle-preview" }, -- fzf previewer (git)
+  },
+  files = {
+    -- Like $FZF_DEFAULT_COMMAND: also hidden files (the default) and symlinks
+    rg_opts = [[--color=never --files --follow -g "!.git"]],
+  },
+  -- Match the line text only, not the file name
+  grep = { fzf_opts = { ["--exact"] = true } },
+  git = {
+    commits = {
+      winopts = { preview = { horizontal = "right:70%", hidden = false } },
+      -- Open the commit with fugitive instead of checking it out
+      actions = {
+        ["enter"] = function(selected)
+          vim.cmd("Gedit " .. selected[1]:match("^%S+"))
+        end,
+      },
+    },
+    bcommits = {
+      winopts = { preview = { horizontal = "right:70%", hidden = false } },
+    },
+  },
+})
 
--- Commands with a preview: hidden (toggle with ?) or, with !, fullscreen with
--- the preview on the right
-vim.cmd([[
-" Search file contents with ripgrep
-command! -bang -nargs=* Find
-  \ call fzf#vim#grep(
-  \   'rg --column --line-number --no-heading --color=always --smart-case '.shellescape(<q-args>), 1,
-  \   <bang>0 ? fzf#vim#with_preview({'options': '--delimiter : --nth 4.. --exact'}, 'right:50%')
-  \           : fzf#vim#with_preview({'options': '--delimiter : --nth 4.. --exact'}, 'right:50%:hidden', '?'),
-  \   <bang>0)
-
-command! -bang -nargs=? -complete=dir Files
-  \ call fzf#vim#files(
-  \   <q-args>,
-  \   <bang>0 ? fzf#vim#with_preview('right:50%')
-  \           : fzf#vim#with_preview('right:50%:hidden', '?'),
-  \   <bang>0)
-
-command! -bang -nargs=? -complete=dir GFiles
-  \ call fzf#vim#gitfiles(
-  \   <q-args>,
-  \   <bang>0 ? fzf#vim#with_preview('right:50%')
-  \           : fzf#vim#with_preview('right:50%:hidden', '?'),
-  \   <bang>0)
-
-" More space for side-by-side diffs
-command! -bar -bang -range=% Commits let b:fzf_winview = winsaveview() | <line1>,<line2>call fzf#vim#commits(fzf#vim#with_preview({ "placeholder": "", 'options': '--preview-window=right,70%' }), <bang>0)
-command! -bar -bang -range=% BCommits let b:fzf_winview = winsaveview() | <line1>,<line2>call fzf#vim#buffer_commits(fzf#vim#with_preview({ "placeholder": "", 'options': '--preview-window=right,70%' }), <bang>0)
-]])
+local fullscreen = { winopts = { fullscreen = true, preview = { hidden = false } } }
+local function picker(name, opts)
+  return function() fzf[name](opts) end
+end
 
 local map = vim.keymap.set
-map("n", "<leader>ff", ":Files<CR>")
-map("n", "<leader>fF", ":Files!<CR>")
-map("n", "<leader>fgf", ":GFiles<CR>")
-map("n", "<leader>fgF", ":GFiles!<CR>")
-map("n", "<leader>fbb", ":Buffers<CR>")
-map("n", "<leader>fbB", ":Buffers!<CR>")
-map("n", "<leader>fi", ":Find<CR>")
-map("n", "<leader>fI", ":Find!<CR>")
-map("n", "<leader>fc", ":Commits<CR>")
-map("n", "<leader>fC", ":Commits!<CR>")
-map("", "<leader>fl", ":BCommits<CR>")
-map("", "<leader>fL", ":BCommits!<CR>")
--- Search for the selection
-map("v", "<leader>fi", 'y :Find <C-R>"<CR>')
-map("v", "<leader>fI", 'y :Find! <C-R>"<CR>')
+map("n", "<leader>ff", picker("files"), { desc = "Files" })
+map("n", "<leader>fF", picker("files", fullscreen), { desc = "Files (fullscreen)" })
+map("n", "<leader>fgf", picker("git_files"), { desc = "Git files" })
+map("n", "<leader>fgF", picker("git_files", fullscreen), { desc = "Git files (fullscreen)" })
+map("n", "<leader>fbb", picker("buffers"), { desc = "Buffers" })
+map("n", "<leader>fbB", picker("buffers", fullscreen), { desc = "Buffers (fullscreen)" })
+-- Search all lines in the project, or the lines containing the selection
+map("n", "<leader>fi", picker("grep_project"), { desc = "Grep project" })
+map("n", "<leader>fI", picker("grep_project", fullscreen), { desc = "Grep project (fullscreen)" })
+map("x", "<leader>fi", picker("grep_visual"), { desc = "Grep selection" })
+map("x", "<leader>fI", picker("grep_visual", fullscreen), { desc = "Grep selection (fullscreen)" })
+map("n", "<leader>fc", picker("git_commits"), { desc = "Commits" })
+map("n", "<leader>fC", picker("git_commits", { winopts = { fullscreen = true } }), { desc = "Commits (fullscreen)" })
+-- In visual mode only the commits touching the selected lines
+map({ "n", "x" }, "<leader>fl", picker("git_bcommits"), { desc = "Buffer commits" })
+map({ "n", "x" }, "<leader>fL", picker("git_bcommits", { winopts = { fullscreen = true } }), { desc = "Buffer commits (fullscreen)" })

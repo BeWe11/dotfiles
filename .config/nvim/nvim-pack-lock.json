@@ -21,21 +21,13 @@
       "rev": "41b68cfa41ba587cce9dba48c047f4ca0befa02d",
       "src": "https://github.com/hat0uma/csvview.nvim"
     },
-    "fzf": {
-      "rev": "4ed1e6e8ce1d92845c2639cd7a6c7d8246f46238",
-      "src": "https://github.com/junegunn/fzf"
-    },
-    "fzf.vim": {
-      "rev": "fe5f1fd45418c1a4d905f44a59357008058cc789",
-      "src": "https://github.com/junegunn/fzf.vim"
+    "fzf-lua": {
+      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
+      "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "ingo-library": {
       "rev": "558132e2221db3af26dc2f2c6756d092d48a459f",
       "src": "https://github.com/vim-scripts/ingo-library"
-    },
-    "neoformat": {
-      "rev": "9d95e5ca3ab263363758d5b1d7a174a30556ab2d",
-      "src": "https://github.com/sbdchd/neoformat"
     },
     "nvim-autopairs": {
       "rev": "3172f40c16563db871a58f20d205c710ad782311",

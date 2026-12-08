@@ -12,10 +12,8 @@ vim.pack.add({
   -- Release tags come with a prebuilt binary for the fuzzy matcher
   { src = gh("saghen/blink.cmp"), version = vim.version.range("1") },
 
-  -- Finding files. The fzf binary comes from Homebrew, this is only its Vim
-  -- plugin, which fzf.vim builds on
-  gh("junegunn/fzf"),
-  gh("junegunn/fzf.vim"),
+  -- Finding files. fzf-lua runs the fzf binary from Homebrew
+  gh("ibhagwan/fzf-lua"),
   gh("nvim-tree/nvim-web-devicons"),
   gh("nvim-tree/nvim-tree.lua"),
 
