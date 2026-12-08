@@ -7,8 +7,9 @@ local Rule = require("nvim-autopairs.rule")
 local cond = require("nvim-autopairs.conds")
 autopairs.setup({})
 autopairs.add_rules({
-  -- Django template tags: {% %}
-  Rule("%", "%", "htmldjango"):with_pair(cond.before_text("{")),
+  -- Django template tags: {% %}. Typing the closing % steps over the inserted
+  -- one (custom rules don't move without a condition)
+  Rule("%", "%", "htmldjango"):with_pair(cond.before_text("{")):with_move(cond.done()),
 })
 
 -- nvim-ts-autotag: close HTML tags on typing ">", and rename the closing tag
