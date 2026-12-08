@@ -9,6 +9,13 @@ M.capabilities = require("blink.cmp").get_lsp_capabilities(nil, true)
 
 vim.lsp.enable({ "basedpyright", "ruff", "tsc", "html", "jsonls", "yamlls", "lua_ls" })
 
+-- Inlay hints: types and parameter names the server infers, shown as grey
+-- text in the code (not part of the file)
+vim.lsp.inlay_hint.enable(true)
+vim.keymap.set("n", "<leader>ih", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "lsp: toggle inlay hints" })
+
 -- Keep gq wrapping text (comments, docstrings), formatting lives on
 -- <leader>F (conform). Neovim hands gq to a language server that can format
 -- while 'formatexpr' is empty, an expression that returns 1 means Vim's own

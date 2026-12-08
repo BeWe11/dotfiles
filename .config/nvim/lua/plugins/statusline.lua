@@ -21,6 +21,38 @@ local function lsp_status()
   return #parts > 0 and table.concat(parts, " ") or ok_icon
 end
 
+-- What the language servers of the buffer are working on, e.g.
+-- "lua_ls: Loading workspace 45%", while they are busy
+local progress = {} -- latest progress message per client id
+
+vim.api.nvim_create_autocmd("LspProgress", {
+  group = vim.api.nvim_create_augroup("LualineLspProgress", { clear = true }),
+  callback = function(args)
+    local value = args.data.params.value
+    if type(value) ~= "table" then return end
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if value.kind == "end" or not client then
+      progress[args.data.client_id] = nil
+    else
+      local previous = progress[args.data.client_id] or {}
+      local title = value.title or previous.title or ""
+      local text = client.name .. ": " .. vim.trim(table.concat({ title, value.message or "" }, " "))
+      text = text:gsub("%%", "%%%%") -- % is special in the statusline
+      if value.percentage then text = text .. " " .. value.percentage .. "%%" end
+      progress[args.data.client_id] = { title = title, text = text }
+    end
+    require("lualine").refresh({ place = { "statusline" } })
+  end,
+})
+
+local function lsp_progress()
+  local parts = {}
+  for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+    if progress[client.id] then table.insert(parts, progress[client.id].text) end
+  end
+  return table.concat(parts, "  ")
+end
+
 require("lualine").setup({
   options = {
     theme = "base16",
@@ -29,7 +61,7 @@ require("lualine").setup({
     lualine_a = { "mode" },
     lualine_b = { "branch", "diff" },
     lualine_c = { "filename" },
-    lualine_x = { "filetype" },
+    lualine_x = { lsp_progress, "filetype" },
     lualine_y = {
       -- Encoding and line endings, only when they are not the usual UTF-8 and unix
       { "encoding", cond = function() return vim.bo.fileencoding ~= "" and vim.bo.fileencoding ~= "utf-8" end },

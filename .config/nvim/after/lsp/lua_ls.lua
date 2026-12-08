@@ -15,5 +15,5 @@ return {
       },
     })
   end,
-  settings = { Lua = {} },
+  settings = { Lua = { hint = { enable = true } } },
 }
