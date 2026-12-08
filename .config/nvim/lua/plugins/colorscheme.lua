@@ -1,13 +1,5 @@
 vim.cmd [[
-let g:solarized_extra_hi_groups=1
-
-if exists('+termguicolors')
-  let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
-  let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
-  set termguicolors
-endif
-
-" set t_ut= "fix background redrawing in tmux
+set termguicolors
 
 let base16colorspace=256
 let $BAT_THEME = 'base16'

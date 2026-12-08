@@ -9,7 +9,7 @@ au Syntax * RainbowParenthesesLoadBraces
 let g:AutoPairsMultilineClose = 0
 
 " vim-closetag settings
-let g:closetag_filenames = '*.html,*.xhtml,*.phtml,*.vue'
+let g:closetag_filenames = '*.html,*.xhtml,*.phtml'
 
 function! s:init()
     nmap [q <Plug>unimpairedQPreviouszz
