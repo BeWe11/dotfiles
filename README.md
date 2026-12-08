@@ -54,6 +54,7 @@ rm tmux-256color
   - Python (basedpyright for types, ruff for linting): `brew install basedpyright ruff`
   - HTML, Django templates and JSON: `brew install vscode-langservers-extracted`
   - YAML: `brew install yaml-language-server`. JSON and YAML files are checked against the schemas in [SchemaStore](https://www.schemastore.org) (package.json, GitHub Actions, dbt project and model files, ...), which the servers download when a file needs one
+  - Lua (set up for Neovim's API and the installed plugins): `brew install lua-language-server`
   - dbt (language server and CTE previews, from dbt Fusion): `brew install dbt`
 
 ## MacOS
