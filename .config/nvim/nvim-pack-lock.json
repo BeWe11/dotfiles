@@ -67,10 +67,6 @@
       "rev": "d0a562f8bdb107a50595aefe53b1a690460c3822",
       "src": "https://github.com/alvan/vim-closetag"
     },
-    "vim-eunuch": {
-      "rev": "929490937745cd96130d3e7948f762f0aa403314",
-      "src": "https://github.com/tpope/vim-eunuch"
-    },
     "vim-fugitive": {
       "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
       "src": "https://github.com/tpope/vim-fugitive"

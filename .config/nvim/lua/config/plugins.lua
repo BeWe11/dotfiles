@@ -35,7 +35,6 @@ vim.pack.add({
 
   -- Tools
   gh("tpope/vim-fugitive"),
-  gh("tpope/vim-eunuch"),
   gh("hat0uma/csvview.nvim"),
 
   -- Languages. nvim-treesitter installs the Tree-sitter parsers (built with
