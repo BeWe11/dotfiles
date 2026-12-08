@@ -22,7 +22,7 @@ vim.pack.add({
   gh("vim-airline/vim-airline"),
   gh("vim-airline/vim-airline-themes"),
   gh("edkolev/tmuxline.vim"),
-  gh("kien/rainbow_parentheses.vim"),
+  gh("HiPhish/rainbow-delimiters.nvim"),
 
   -- Editing
   gh("windwp/nvim-autopairs"),
@@ -45,10 +45,10 @@ vim.pack.add({
   gh("vim-test/vim-test"),
   gh("hat0uma/csvview.nvim"),
 
-  -- Languages
-  gh("vim-python/python-syntax"),
+  -- Languages. nvim-treesitter installs the Tree-sitter parsers (built with
+  -- the tree-sitter CLI from Homebrew), Neovim does the highlighting
+  { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
   gh("Vimjas/vim-python-pep8-indent"),
-  gh("leafgarland/typescript-vim"),
 }, { confirm = false })
 
 vim.api.nvim_create_user_command("PackUpdate", function()

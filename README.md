@@ -21,6 +21,7 @@
   - ripgrep
   - tmux
   - tmuxinator
+  - tree-sitter-cli
   - wget
   - workmux
   - xz
@@ -45,6 +46,8 @@ rm tmux-256color
 ## Vim
 
 - Plugins are installed by `vim.pack` on the first start, at the versions in `.config/nvim/nvim-pack-lock.json`. Update them with `:PackUpdate`.
+
+- Tree-sitter parsers are compiled on the first start by nvim-treesitter, this needs `tree-sitter-cli` from Homebrew (not npm) and a C compiler (Xcode Command Line Tools). Run `:TSUpdate` after updating nvim-treesitter.
 
 - Install Language Servers:
   - Typescript: `npm install -g typescript typescript-language-server`
