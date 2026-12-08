@@ -6,6 +6,7 @@ files=".bash_aliases \
        .config/bat \
        .config/efm-langserver \
        .config/nvim \
+       .config/workmux \
        .gitconfig \
        .tmux.conf \
        .zprofile \

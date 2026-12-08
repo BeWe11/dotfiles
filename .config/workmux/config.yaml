@@ -1,0 +1,16 @@
+nerdfont: true
+stale_after: 48h
+base_branch: auto
+mode: session
+
+sidebar:
+  group_by: project
+  collapse_stale: false
+  layout: tiles
+  position: left
+  templates:
+    grouped:
+      header: "{group}"
+      tiles:
+        - "#[dim,nobold]{primary} {fill} #[nodim]{git_stats} {pr_number}"
+        - "#[fg=white,bold]{pane_title}"

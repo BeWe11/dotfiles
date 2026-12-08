@@ -22,6 +22,7 @@
   - tmux
   - tmuxinator
   - wget
+  - workmux
   - xz
   - uv
 
