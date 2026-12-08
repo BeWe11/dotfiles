@@ -36,10 +36,8 @@ rm tmux-256color
 
 ## Python
 
-- Run `pyenv install 3.X.X` and `pyenv global 3.X.X` to replace the default python2 with pythonX.X.X (choose the most recent version).
-- Run `pyenv virtualenv 3.X.X neovim` to create a virtual env for neovim
-- Run `pyenv shell neovim` to active the venv
-- Run `pip install ruff pynvim` to allow basic autoformatting and linting without activating an environment and to add neovim integration
+- `install.sh` creates the Neovim Python host in `~/dotfiles/.venv` with uv (needed by UltiSnips).
+- Run `uv tool install ruff` to have ruff for autoformatting and linting without activating an environment.
 
 ## Node
 
@@ -47,12 +45,11 @@ rm tmux-256color
 
 ## Vim
 
-- Run ":PlugInstall" in Neovim to install Vim plugins.
+- Plugins are installed by `vim.pack` on the first start, at the versions in `.config/nvim/nvim-pack-lock.json`. Update them with `:PackUpdate`.
 
 - Install Language Servers:
   - Typescript: `npm install -g typescript typescript-language-server`
   - Python (Pyright): `npm install -g pyright`
-  - Vue.js: `npm install -g vls`
   - efm (for flake8): `brew install efm-langserver`
 
 ## MacOS
