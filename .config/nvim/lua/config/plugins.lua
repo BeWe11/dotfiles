@@ -37,7 +37,6 @@ vim.pack.add({
 
   -- Editing
   gh("jiangmiao/auto-pairs"),
-  gh("preservim/nerdcommenter"),
   gh("tpope/vim-surround"),
   gh("tpope/vim-unimpaired"),
   gh("michaeljsmith/vim-indent-object"),

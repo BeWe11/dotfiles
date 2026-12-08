@@ -60,10 +60,6 @@
       "rev": "9d95e5ca3ab263363758d5b1d7a174a30556ab2d",
       "src": "https://github.com/sbdchd/neoformat"
     },
-    "nerdcommenter": {
-      "rev": "99b7a8dfa9dbb3a227b193c8909997ce85b3dbae",
-      "src": "https://github.com/preservim/nerdcommenter"
-    },
     "nvim-cmp": {
       "rev": "fe29aba4117227a6df637bc41e4b4fb4e98864a0",
       "src": "https://github.com/hrsh7th/nvim-cmp"

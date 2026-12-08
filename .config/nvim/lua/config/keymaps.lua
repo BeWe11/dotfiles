@@ -25,6 +25,10 @@ for _, key in ipairs({ "<Left>", "<Right>", "<Up>", "<Down>" }) do
   map("", key, "<Nop>")
 end
 
+-- Toggle comments with Neovim's built-in gc (count and selection work too)
+map("n", "<leader>c<space>", "gcc", { remap = true, desc = "Toggle comment" })
+map("x", "<leader>c<space>", "gc", { remap = true, desc = "Toggle comment" })
+
 -- Misc
 map("n", "<S-l>", ":nohl<CR><C-l>", { silent = true, desc = "Clear search highlight" })
 map("n", "cp", ':let @+ = expand("%:p")<CR>', { desc = "Copy file path" })
