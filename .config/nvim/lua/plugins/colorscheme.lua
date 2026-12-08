@@ -1,66 +1,34 @@
-vim.cmd [[
-set termguicolors
+-- base16 colorschemes with a dark and a light profile, switched with F6. The
+-- iTerm2 profile follows, and the choice is kept in ~/.vimprofilename.
+vim.g.base16colorspace = 256
+vim.env.BAT_THEME = "base16"
 
-let base16colorspace=256
-let $BAT_THEME = 'base16'
-let g:airline_theme = 'base16'
+local themes = { dark = "base16-onedark", light = "base16-one-light" }
+local profile_file = vim.fn.expand("~/.vimprofilename")
 
-let s:DARK_THEME = 'base16-onedark'
-let s:LIGHT_THEME = 'base16-one-light'
+local function write_profile(name)
+  vim.fn.writefile({ name }, profile_file)
+end
 
-let g:fzf_colors =
-\ { 'fg':      ['fg', 'Normal'],
-  \ 'bg':      ['bg', 'Normal'],
-  \ 'hl':      ['fg', 'Comment'],
-  \ 'fg+':     ['fg', 'CursorLine', 'CursorColumn', 'Normal'],
-  \ 'bg+':     ['bg', 'CursorLine', 'CursorColumn'],
-  \ 'hl+':     ['fg', 'Statement'],
-  \ 'info':    ['fg', 'PreProc'],
-  \ 'border':  ['fg', 'Ignore'],
-  \ 'prompt':  ['fg', 'Conditional'],
-  \ 'pointer': ['fg', 'Exception'],
-  \ 'marker':  ['fg', 'Keyword'],
-  \ 'spinner': ['fg', 'Label'],
-  \ 'header':  ['fg', 'Comment'] }
-
-let s:PROFILE_NAME_PATH = expand("~/.vimprofilename")
-
-function! s:WriteProfileName(profile_name)
-  call writefile([a:profile_name], s:PROFILE_NAME_PATH)
-endfunction
-    
-function! s:ReadProfileName()
-  if filereadable(s:PROFILE_NAME_PATH)
-    return readfile(fnameescape(s:PROFILE_NAME_PATH))[0]
-  endif
-  call s:WriteProfileName("dark")
+local function read_profile()
+  if vim.fn.filereadable(profile_file) == 1 then
+    return vim.fn.readfile(profile_file)[1]
+  end
+  write_profile("dark")
   return "dark"
-endfunction
+end
 
-function! s:LoadProfile(profile_name)
-  call chansend(v:stderr, "\033Ptmux;\033\033]1337;SetProfile=" . a:profile_name . "\033\033\\\\\033\\")
+local function load_profile(name)
+  -- Switch the iTerm2 profile, wrapped so tmux passes it through
+  vim.fn.chansend(vim.v.stderr, "\027Ptmux;\027\027]1337;SetProfile=" .. name .. "\027\027\\\\\027\\")
+  if themes[name] then
+    vim.cmd.colorscheme(themes[name])
+  end
+  write_profile(name)
+end
 
-  if a:profile_name == 'dark'
-    execute "colo " . s:DARK_THEME
-    " silent !osascript -e 'tell app "System Events" to tell appearance preferences to set dark mode to True'
-  elseif a:profile_name == 'light'
-    execute "colo " . s:LIGHT_THEME
-    " silent !osascript -e 'tell app "System Events" to tell appearance preferences to set dark mode to False'
-  endif
+load_profile(read_profile())
 
-  call s:WriteProfileName(a:profile_name)
-endfunction
-
-call s:LoadProfile(s:ReadProfileName())
-
-function! s:SwitchProfile()
-  let profile_name = s:ReadProfileName()
-  if profile_name == "dark"
-    call s:LoadProfile("light")
-  elseif profile_name == 'light'
-    call s:LoadProfile("dark")
-  endif
-endfunction
-map <silent> <F6> :call <SID>SwitchProfile()<CR>
-
-]]
+vim.keymap.set("", "<F6>", function()
+  load_profile(read_profile() == "dark" and "light" or "dark")
+end, { silent = true, desc = "Switch dark/light profile" })

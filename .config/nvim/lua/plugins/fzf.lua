@@ -1,9 +1,28 @@
-vim.cmd [[
-" Open fzf in a floating window inside Neovim. In tmux, fzf.vim defaults to a
-" tmux floating pane, where the tmux navigator bindings take C-j/C-k away
-let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.6 } }
+-- Open fzf in a floating window inside Neovim. In tmux, fzf.vim defaults to a
+-- tmux floating pane, where the tmux navigator bindings take C-j/C-k away
+vim.g.fzf_layout = { window = { width = 0.9, height = 0.6 } }
 
-" use ripgrep instead of ag in fzf
+-- Take the colors from the colorscheme
+vim.g.fzf_colors = {
+  fg = { "fg", "Normal" },
+  bg = { "bg", "Normal" },
+  hl = { "fg", "Comment" },
+  ["fg+"] = { "fg", "CursorLine", "CursorColumn", "Normal" },
+  ["bg+"] = { "bg", "CursorLine", "CursorColumn" },
+  ["hl+"] = { "fg", "Statement" },
+  info = { "fg", "PreProc" },
+  border = { "fg", "Ignore" },
+  prompt = { "fg", "Conditional" },
+  pointer = { "fg", "Exception" },
+  marker = { "fg", "Keyword" },
+  spinner = { "fg", "Label" },
+  header = { "fg", "Comment" },
+}
+
+-- Commands with a preview: hidden (toggle with ?) or, with !, fullscreen with
+-- the preview on the right
+vim.cmd([[
+" Search file contents with ripgrep
 command! -bang -nargs=* Find
   \ call fzf#vim#grep(
   \   'rg --column --line-number --no-heading --color=always --smart-case '.shellescape(<q-args>), 1,
@@ -11,8 +30,6 @@ command! -bang -nargs=* Find
   \           : fzf#vim#with_preview({'options': '--delimiter : --nth 4.. --exact'}, 'right:50%:hidden', '?'),
   \   <bang>0)
 
-" Redefine fzf functions to use preview windows in vertical split when
-" fullscreen ist activated
 command! -bang -nargs=? -complete=dir Files
   \ call fzf#vim#files(
   \   <q-args>,
@@ -27,24 +44,24 @@ command! -bang -nargs=? -complete=dir GFiles
   \           : fzf#vim#with_preview('right:50%:hidden', '?'),
   \   <bang>0)
 
-" Override fzf commit commands to make more space for side-by-side diffs
+" More space for side-by-side diffs
 command! -bar -bang -range=% Commits let b:fzf_winview = winsaveview() | <line1>,<line2>call fzf#vim#commits(fzf#vim#with_preview({ "placeholder": "", 'options': '--preview-window=right,70%' }), <bang>0)
 command! -bar -bang -range=% BCommits let b:fzf_winview = winsaveview() | <line1>,<line2>call fzf#vim#buffer_commits(fzf#vim#with_preview({ "placeholder": "", 'options': '--preview-window=right,70%' }), <bang>0)
+]])
 
-" FZF mappings
-nnoremap <leader>ff :Files<CR>
-nnoremap <leader>fF :Files!<CR>
-nnoremap <leader>fgf :GFiles<CR>
-nnoremap <leader>fgF :GFiles!<CR>
-nnoremap <leader>fbb :Buffers<CR>
-nnoremap <leader>fbB :Buffers!<CR>
-nnoremap <leader>fi :Find<CR>
-nnoremap <leader>fI :Find!<CR>
-nnoremap <leader>fc :Commits<CR>
-nnoremap <leader>fC :Commits!<CR>
-noremap <leader>fl :BCommits<CR>
-noremap <leader>fL :BCommits!<CR>
-vnoremap <leader>fi y :Find <C-R>"<CR>
-vnoremap <leader>fI y :Find! <C-R>"<CR>
-nnoremap <leader>fn :NvimTreeToggle<CR>
-]]
+local map = vim.keymap.set
+map("n", "<leader>ff", ":Files<CR>")
+map("n", "<leader>fF", ":Files!<CR>")
+map("n", "<leader>fgf", ":GFiles<CR>")
+map("n", "<leader>fgF", ":GFiles!<CR>")
+map("n", "<leader>fbb", ":Buffers<CR>")
+map("n", "<leader>fbB", ":Buffers!<CR>")
+map("n", "<leader>fi", ":Find<CR>")
+map("n", "<leader>fI", ":Find!<CR>")
+map("n", "<leader>fc", ":Commits<CR>")
+map("n", "<leader>fC", ":Commits!<CR>")
+map("", "<leader>fl", ":BCommits<CR>")
+map("", "<leader>fL", ":BCommits!<CR>")
+-- Search for the selection
+map("v", "<leader>fi", 'y :Find <C-R>"<CR>')
+map("v", "<leader>fI", 'y :Find! <C-R>"<CR>')

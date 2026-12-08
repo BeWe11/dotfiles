@@ -26,9 +26,7 @@ function LspStatusline()
   return ' 🇻 ' .. table.concat(parts, ' ') .. ' '
 end
 
-vim.cmd [[
-" Vim-Airline settings
-let g:airline_powerline_fonts = 1
-call airline#parts#define_function('lsp', 'v:lua.LspStatusline')
-let g:airline_section_y = airline#section#create_right(['ffenc', 'lsp'])
-]]
+vim.g.airline_theme = "base16"
+vim.g.airline_powerline_fonts = 1
+vim.fn["airline#parts#define_function"]("lsp", "v:lua.LspStatusline")
+vim.g.airline_section_y = vim.fn["airline#section#create_right"]({ "ffenc", "lsp" })

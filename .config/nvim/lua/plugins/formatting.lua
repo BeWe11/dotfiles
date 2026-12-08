@@ -1,3 +1,4 @@
+-- neoformat, Vimscript until it is replaced by conform.nvim
 vim.cmd [[
 " Neoformat options
 let g:neoformat_python_ruffimports = {
@@ -50,9 +51,4 @@ function! FormatFile()
     call setpos('.', save_pos)
 endfunction
 nnoremap <leader>F :call FormatFile()<CR>
-
-nnoremap <leader>ae :Tab /=<CR>
-nnoremap <leader>ac y :Tab /<C-R>"<CR>
-xnoremap <leader>ac y :Tab /<C-R>"<CR>
-xnoremap <leader>ae :Tab /=<CR>
 ]]

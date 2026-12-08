@@ -1,42 +1,23 @@
-vim.cmd [[
-" EnhancedJumps delay time to switch buffers
-let g:stopFirstAndNotifyTimeoutLen = 1
+local map = vim.keymap.set
 
-nmap <leader>bj :bnext<CR>
-nmap <leader>bk :bprevious<CR>
+-- EnhancedJumps: jumps that center the cursor, and only switch buffers after
+-- notifying first (with a minimal delay)
+vim.g.stopFirstAndNotifyTimeoutLen = 1
+local jumps = {
+  ["<C-O>"] = "Older",
+  ["<C-I>"] = "Newer",
+  ["g<C-O>"] = "LocalOlder",
+  ["g<C-I>"] = "LocalNewer",
+  ["<Leader><C-O>"] = "RemoteOlder",
+  ["<Leader><C-I>"] = "RemoteNewer",
+  ["g;"] = "FarFallbackChangeOlder",
+  ["g,"] = "FarFallbackChangeNewer",
+}
+for lhs, jump in pairs(jumps) do
+  map("n", lhs, "<Plug>EnhancedJumps" .. jump .. " zz", { remap = true })
+end
 
-nnoremap <leader>s :wincmd r<CR>
-nnoremap <leader>sv :vsplit<CR>
-nnoremap <leader>sh :split<CR>
-
-nnoremap <C-j> <C-d>zz
-nnoremap <C-k> <C-u>zz
-
-nmap <C-O>         <Plug>EnhancedJumpsOlder zz
-nmap <C-I>         <Plug>EnhancedJumpsNewer zz
-nmap g<C-O>        <Plug>EnhancedJumpsLocalOlder zz
-nmap g<C-I>        <Plug>EnhancedJumpsLocalNewer zz
-nmap <Leader><C-O> <Plug>EnhancedJumpsRemoteOlder zz
-nmap <Leader><C-I> <Plug>EnhancedJumpsRemoteNewer zz
-nmap g; <Plug>EnhancedJumpsFarFallbackChangeOlder zz
-nmap g, <Plug>EnhancedJumpsFarFallbackChangeNewer zz
-
-let g:tmux_navigator_no_mappings = 1
-nnoremap <silent> <C-h> :TmuxNavigateLeft<cr>
-nnoremap <silent> <C-l> :TmuxNavigateRight<cr>
-
-" make movement keys consider wrapped lines as new ones
-noremap <silent> k gk
-noremap <silent> j gj
-noremap <silent> 0 g0
-noremap <silent> $ g$
-
-" disable arrow keys
-noremap <Left> <Nop>
-noremap <Right> <Nop>
-noremap <Up> <Nop>
-noremap <Down> <Nop>
-
-nnoremap [c [czz
-nnoremap ]c ]czz
-]]
+-- vim-tmux-navigator: only left and right, C-j / C-k scroll (config/keymaps.lua)
+vim.g.tmux_navigator_no_mappings = 1
+map("n", "<C-h>", ":TmuxNavigateLeft<CR>", { silent = true })
+map("n", "<C-l>", ":TmuxNavigateRight<CR>", { silent = true })

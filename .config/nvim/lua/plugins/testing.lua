@@ -1,17 +1,13 @@
-vim.cmd [[
-let test#strategy = {
-  \ 'nearest': 'neovim',
-  \ 'file':    'basic',
-  \ 'suite':   'basic',
-\}
-let g:test#neovim#start_normal = 1
-let g:test#basic#start_normal = 1
-let test#neovim#term_position = "bel"
-let test#python#pytest#options = '-v'
+-- vim-test: the nearest test runs in a terminal split, file and suite with :!
+vim.g["test#strategy"] = { nearest = "neovim", file = "basic", suite = "basic" }
+vim.g["test#neovim#start_normal"] = 1
+vim.g["test#basic#start_normal"] = 1
+vim.g["test#neovim#term_position"] = "bel"
+vim.g["test#python#pytest#options"] = "-v"
 
-nmap <silent> <leader>tt :TestNearest<CR>
-nmap <silent> <leader>tT :TestFile<CR>
-nmap <silent> <leader>ta :TestSuite<CR>
-nmap <silent> <leader>tl :TestLast<CR>
-nmap <silent> <leader>tg :TestVisit<CR>
-]]
+local map = vim.keymap.set
+map("n", "<leader>tt", ":TestNearest<CR>", { silent = true })
+map("n", "<leader>tT", ":TestFile<CR>", { silent = true })
+map("n", "<leader>ta", ":TestSuite<CR>", { silent = true })
+map("n", "<leader>tl", ":TestLast<CR>", { silent = true })
+map("n", "<leader>tg", ":TestVisit<CR>", { silent = true })
