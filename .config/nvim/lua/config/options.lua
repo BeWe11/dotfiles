@@ -24,3 +24,6 @@ opt.autowrite = true
 opt.updatetime = 750 -- also the delay of the diagnostics float on CursorHold
 opt.ttimeoutlen = 0
 opt.completeopt = { "menu", "menuone", "noselect" }
+
+-- Mermaid diagrams (.mmd) are edited as Markdown
+vim.filetype.add({ extension = { mmd = "markdown" } })

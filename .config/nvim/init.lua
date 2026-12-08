@@ -9,7 +9,6 @@ vim.g.loaded_ruby_provider = 0
 -- Editor setup without plugins
 require("config.options")
 require("config.keymaps")
-require("config.autocmds")
 
 -- Plugins first, everything below may use them
 require("config.plugins")
