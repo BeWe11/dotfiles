@@ -7,7 +7,7 @@ local M = {}
 -- itself, this is for servers started with vim.lsp.start (dbt)
 M.capabilities = require("blink.cmp").get_lsp_capabilities(nil, true)
 
-vim.lsp.enable({ "basedpyright", "ruff" })
+vim.lsp.enable({ "basedpyright", "ruff", "tsc" })
 
 -- Open locations (definition, declaration, ...) in a new tab. If there are
 -- several, jump to the first one and list all of them in the quickfix window.

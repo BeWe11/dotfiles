@@ -50,7 +50,7 @@ rm tmux-256color
 - Tree-sitter parsers are compiled on the first start by nvim-treesitter, this needs `tree-sitter-cli` from Homebrew (not npm) and a C compiler (Xcode Command Line Tools). Run `:TSUpdate` after updating nvim-treesitter.
 
 - Install Language Servers:
-  - Typescript: `npm install -g typescript typescript-language-server`
+  - JavaScript/TypeScript: `brew install typescript` (TypeScript 7 or newer has the language server built in: `tsc --lsp`; a project's own `tsc` is preferred when it is 7 or newer)
   - Python (basedpyright for types, ruff for linting): `brew install basedpyright ruff`
   - dbt (language server and CTE previews, from dbt Fusion): `brew install dbt`
 
