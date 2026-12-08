@@ -9,14 +9,11 @@ M.capabilities = require("blink.cmp").get_lsp_capabilities(nil, true)
 
 vim.lsp.enable({ "basedpyright", "ruff", "tsc" })
 
--- Keep gq wrapping text (comments, docstrings). Neovim lets a language server
--- that can format take it over, formatting lives on <leader>F (conform).
-vim.api.nvim_create_autocmd("LspAttach", {
-  group = vim.api.nvim_create_augroup("LspKeepFormatexpr", { clear = true }),
-  callback = function(args)
-    vim.bo[args.buf].formatexpr = ""
-  end,
-})
+-- Keep gq wrapping text (comments, docstrings), formatting lives on
+-- <leader>F (conform). Neovim hands gq to a language server that can format
+-- while 'formatexpr' is empty, an expression that returns 1 means Vim's own
+-- formatting.
+vim.opt.formatexpr = "1"
 
 -- Open locations (definition, declaration, ...) in a new tab. If there are
 -- several, jump to the first one and list all of them in the quickfix window.
