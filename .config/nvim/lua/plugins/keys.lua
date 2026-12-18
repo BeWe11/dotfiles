@@ -2,7 +2,9 @@
 -- the keys that can follow, with the desc of each mapping. Also :WhichKey.
 local wk = require("which-key")
 
-wk.setup()
+wk.setup({
+  delay = 1500, -- ms before the popup shows; keys typed within it never see it
+})
 
 -- Names of the <leader> groups
 wk.add({
