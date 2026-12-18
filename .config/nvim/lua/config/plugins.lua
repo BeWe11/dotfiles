@@ -6,6 +6,42 @@
 --   :PackClean   delete plugins that were removed from this list
 local gh = function(repo) return "https://github.com/" .. repo end
 
+-- Local fixes to plugins, in patches/<plugin>.patch: applied once the plugin is
+-- installed or updated, taken out before an update so git can check out the
+-- new version. A patch that no longer applies says so.
+local function patch(plugin, reverse)
+  local file = vim.fn.stdpath("config") .. "/patches/" .. plugin.spec.name .. ".patch"
+  if not vim.uv.fs_stat(file) then
+    return
+  end
+  local cmd = { "git", "-C", plugin.path, "apply", file }
+  if reverse then
+    table.insert(cmd, "--reverse")
+  end
+  local result = vim.system(cmd):wait()
+  if result.code ~= 0 and not reverse then
+    vim.notify("Could not apply " .. file .. ":\n" .. result.stderr, vim.log.levels.WARN)
+  end
+end
+
+local patches = vim.api.nvim_create_augroup("PluginPatches", { clear = true })
+vim.api.nvim_create_autocmd("PackChangedPre", {
+  group = patches,
+  callback = function(ev)
+    if ev.data.kind == "update" then
+      patch(ev.data, true)
+    end
+  end,
+})
+vim.api.nvim_create_autocmd("PackChanged", {
+  group = patches,
+  callback = function(ev)
+    if ev.data.kind ~= "delete" then
+      patch(ev.data)
+    end
+  end,
+})
+
 vim.pack.add({
   -- LSP and completion
   gh("neovim/nvim-lspconfig"),
@@ -38,6 +74,10 @@ vim.pack.add({
   -- Tools
   gh("tpope/vim-fugitive"),
   gh("lewis6991/gitsigns.nvim"),
+  -- Syntax colors in fugitive's diffs, set up in lua/plugins/git.lua. 0.4:
+  -- main has dropped the file context and the color overrides used there.
+  -- patches/diffs.nvim.patch keeps a hunk inside a block comment a comment
+  { src = gh("barrettruth/diffs.nvim"), version = vim.version.range("0.4") },
   gh("hat0uma/csvview.nvim"),
   -- JSON schemas for jsonls and yamlls (package.json, GitHub Actions, dbt, ...)
   gh("b0o/SchemaStore.nvim"),

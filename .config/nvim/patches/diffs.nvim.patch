@@ -1,0 +1,46 @@
+diff --git a/lua/diffs/highlight.lua b/lua/diffs/highlight.lua
+index f9e028d..8cb6339 100644
+--- a/lua/diffs/highlight.lua
++++ b/lua/diffs/highlight.lua
+@@ -334,6 +334,28 @@ local function highlight_treesitter(
+         sr = sr - prefix_count
+         er = er - prefix_count
+ 
++        -- A node that starts in the context before the hunk (a block comment
++        -- the hunk begins inside) or ends in the context after it: keep the
++        -- part inside the hunk instead of dropping or truncating it
++        -- (one side's code also holds the hunk's unchanged lines, which only
++        -- the other side maps to the buffer)
++        local last = #code_lines - 1
++        if er >= 0 and sr <= last then
++          if sr < 0 then
++            sr, sc = 0, 0
++            while sr < er and not line_map[sr] do
++              sr = sr + 1
++            end
++          end
++          if er > last then
++            er, ec = last, #code_lines[last + 1]
++          end
++          while er > sr and not line_map[er] do
++            er = er - 1
++            ec = #code_lines[er + 1]
++          end
++        end
++
+         local buf_sr = line_map[sr]
+         if buf_sr then
+           local buf_er = line_map[er] or buf_sr
+@@ -354,7 +376,11 @@ local function highlight_treesitter(
+           })
+           extmark_count = extmark_count + 1
+           if covered_lines then
+-            covered_lines[buf_sr] = true
++            for row = sr, er do
++              if line_map[row] then
++                covered_lines[line_map[row]] = true
++              end
++            end
+           end
+         end
+       end

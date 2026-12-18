@@ -4,6 +4,7 @@
 require("nvim-treesitter").install({
   "bash",
   "css",
+  "diff", -- diffs.nvim reads diffs with it
   "html",
   "htmldjango",
   "jinja",

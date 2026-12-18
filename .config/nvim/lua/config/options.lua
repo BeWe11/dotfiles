@@ -17,7 +17,7 @@ opt.termguicolors = true
 opt.lazyredraw = true
 opt.splitright = true
 opt.mouse = "a"
-opt.fillchars:append({ vert = " " })
+opt.fillchars:append({ vert = " ", diff = "╱" }) -- diff: hatched gaps in diffs
 
 -- Behaviour
 opt.autowrite = true

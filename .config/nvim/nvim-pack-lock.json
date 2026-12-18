@@ -21,6 +21,11 @@
       "rev": "41b68cfa41ba587cce9dba48c047f4ca0befa02d",
       "src": "https://github.com/hat0uma/csvview.nvim"
     },
+    "diffs.nvim": {
+      "rev": "1dc96b4aef4ac93cbcd422f9b71a56d24f04fd05",
+      "src": "https://github.com/barrettruth/diffs.nvim",
+      "version": "0.4.0 - 0.5.0"
+    },
     "fzf-lua": {
       "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
       "src": "https://github.com/ibhagwan/fzf-lua"
