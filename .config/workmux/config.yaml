@@ -7,7 +7,7 @@ status_format: false
 
 sidebar:
   group_by: project
-  collapse_stale: false
+  collapse_stale: true
   layout: tiles
   position: left
   templates:
