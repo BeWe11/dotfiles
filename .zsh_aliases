@@ -16,3 +16,22 @@ alias g++='g++ --std=c++11'
 rgf() {
     rg --files -g "*$1*"
 }
+
+# Pull the main branch before `workmux add` branches a new worktree off it.
+# workmux's base_branch: auto uses the local main and never fetches.
+workmux() {
+    if [[ $1 == add ]] && git rev-parse --git-dir &>/dev/null; then
+        local repo main
+        repo=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+        main=$(git -C "$repo" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
+        main=${main#origin/}
+        : ${main:=main}
+        echo "Pulling $main ..." >&2
+        if [[ $(git -C "$repo" branch --show-current) == "$main" ]]; then
+            git -C "$repo" pull --ff-only --quiet origin "$main"
+        else
+            git -C "$repo" fetch --quiet origin "$main:$main"
+        fi || echo "Could not update $main, branching off the local copy" >&2
+    fi
+    command workmux "$@"
+}
